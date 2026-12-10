@@ -17,6 +17,14 @@
   },
   {
     "provider": "OpenAI",
+    "name": "GPT-6.1 Terra (Mid-Tier)",
+    "slug": "gpt-6-1-terra",
+    "contextWindow": 1050000,
+    "inputCostPerM": 1.00,
+    "outputCostPerM": 5.00
+  },
+  {
+    "provider": "OpenAI",
     "name": "GPT-6 Luna (High-Volume)",
     "slug": "gpt-6-luna",
     "contextWindow": 1050000,
@@ -57,19 +65,27 @@
   },
   {
     "provider": "Google",
-    "name": "Gemini 4 Carbon (Agentic Frontier)",
+    "name": "Gemini 4 Carbon (Standard Rate)",
     "slug": "gemini-4-carbon",
     "contextWindow": 1048576,
-    "inputCostPerM": 2.00,
-    "outputCostPerM": 10.00
+    "inputCostPerM": 4.00,
+    "outputCostPerM": 20.00
   },
   {
     "provider": "Google",
-    "name": "Gemini 3.8 Flash (Multimodal)",
+    "name": "Gemini 3.8 Flash (Intro through Dec 31)",
     "slug": "gemini-3-8-flash",
     "contextWindow": 1048576,
     "inputCostPerM": 0.75,
     "outputCostPerM": 3.75
+  },
+  {
+    "provider": "Google",
+    "name": "Gemini 3.5 Flash-Lite",
+    "slug": "gemini-3-5-flash-lite",
+    "contextWindow": 1048576,
+    "inputCostPerM": 0.30,
+    "outputCostPerM": 2.50
   },
   {
     "provider": "Google",
@@ -97,19 +113,35 @@
   },
   {
     "provider": "DeepSeek",
-    "name": "DeepSeek V4 Pro",
+    "name": "DeepSeek V4 Pro (Peak)",
     "slug": "deepseek-v4-pro",
-    "contextWindow": 131072,
+    "contextWindow": 1000000,
     "inputCostPerM": 1.32,
     "outputCostPerM": 3.96
   },
   {
     "provider": "DeepSeek",
-    "name": "DeepSeek V4.1 Flash",
+    "name": "DeepSeek V4 Pro (Off-Peak 50% Off)",
+    "slug": "deepseek-v4-pro-off-peak",
+    "contextWindow": 1000000,
+    "inputCostPerM": 0.66,
+    "outputCostPerM": 1.98
+  },
+  {
+    "provider": "DeepSeek",
+    "name": "DeepSeek V4.1 Flash (Peak)",
     "slug": "deepseek-v4-1-flash",
-    "contextWindow": 131072,
+    "contextWindow": 1000000,
     "inputCostPerM": 0.30,
     "outputCostPerM": 1.20
+  },
+  {
+    "provider": "DeepSeek",
+    "name": "DeepSeek V4.1 Flash (Off-Peak 50% Off)",
+    "slug": "deepseek-v4-1-flash-off-peak",
+    "contextWindow": 1000000,
+    "inputCostPerM": 0.15,
+    "outputCostPerM": 0.60
   },
   {
     "provider": "Mistral",

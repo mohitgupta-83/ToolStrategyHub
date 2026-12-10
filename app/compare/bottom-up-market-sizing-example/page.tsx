@@ -51,7 +51,7 @@ export default function BottomUpMarketSizingExamplePage() {
                 author: { '@type': 'Organization', name: 'ToolStrategyHub', url: 'https://toolstrategyhub.com' },
                 publisher: { '@type': 'Organization', name: 'ToolStrategyHub', url: 'https://toolstrategyhub.com' },
                 url: 'https://toolstrategyhub.com/compare/bottom-up-market-sizing-example',
-                dateModified: '2026-11-03',
+                dateModified: '2026-12-10',
             },
             {
                 '@type': 'FAQPage',
@@ -131,8 +131,12 @@ export default function BottomUpMarketSizingExamplePage() {
                             Bottom-Up Market Sizing Example for a SaaS Startup
                         </h1>
                         <p style={{ fontSize: '1.2rem', color: 'var(--text-secondary)', lineHeight: 1.75, maxWidth: '720px' }}>
-                            Most pitch decks fail the first 5 minutes of investor scrutiny because their market size is built on generic analyst reports. Here is a complete, verifiable bottom-up model for a B2B SaaS startup with formulas, unit counts, and math you can copy.
+                            Most pitch decks fail the first 5 minutes of investor scrutiny because their market size is built on generic analyst reports. Here is a complete, repeatable bottom-up template for a B2B SaaS startup showing formulas, account segmentation logic, and unit math you can adapt with your own verified data.
                         </p>
+                        <div style={{ marginTop: '1.25rem', padding: '1rem 1.25rem', backgroundColor: 'var(--bg-secondary)', border: '1px solid var(--border-color)', borderLeft: '3px solid var(--accent-primary)', borderRadius: 'var(--radius-sm)', fontSize: '0.875rem', color: 'var(--text-secondary)', lineHeight: 1.6 }}>
+                            <strong style={{ color: 'var(--text-primary)' }}>Modeling Disclaimer (Updated Dec 10, 2026):</strong> &ldquo;PulseQA&rdquo; and the sample account volumes below (62,400 / 41,200 / 46,620 companies and $7,800 ACV) are <strong style={{ color: 'var(--text-primary)' }}>illustrative walkthrough figures</strong> demonstrating how to structure filters and ACV weighting. Replace these placeholder inputs with exports from{' '}
+                            <a href="https://www.census.gov/programs-surveys/cbp.html" target="_blank" rel="noopener noreferrer" style={{ color: 'var(--accent-primary)', textDecoration: 'underline' }}>U.S. Census County Business Patterns ↗</a>, SEC filings, or your CRM/Sales Navigator queries.
+                        </div>
                     </header>
 
                     {/* Section 1 */}
@@ -180,17 +184,17 @@ export default function BottomUpMarketSizingExamplePage() {
                             <div>• Economic Buyer: VP of Engineering, Head of QA, or DevOps Lead</div>
                         </div>
 
-                        <h3 style={h3Style}>Step 2: Source Verifiable Account Quantities</h3>
+                        <h3 style={h3Style}>Step 2: Structure Account Quantities (Illustrative Funnel)</h3>
                         <p style={pStyle}>
-                            Using LinkedIn Sales Navigator and Apollo.io data filters:
+                            Using LinkedIn Sales Navigator, U.S. Census NAICS data, or Apollo.io filters (illustrative sample counts shown below):
                         </p>
                         <div style={codeBlockStyle}>
-                            <div>1. US &amp; Canada companies in Computer Software / Internet (20-500 emp): 62,400</div>
-                            <div>2. UK &amp; Western Europe software companies in same tier: 41,200</div>
-                            <div>3. Total ICP universe: 103,600 companies</div>
-                            <div>4. Applying microservices adoption filter (~45% based on CNCF survey):</div>
+                            <div>1. US &amp; Canada software companies (20–500 emp, illustrative): 62,400</div>
+                            <div>2. UK &amp; Western Europe software companies (illustrative): 41,200</div>
+                            <div>3. Modeled ICP universe: 103,600 companies</div>
+                            <div>4. Applying microservices adoption proxy (assumed ~45%):</div>
                             <div style={{ color: 'var(--accent-primary)', fontWeight: 'bold', marginTop: '0.25rem' }}>
-                                → Total Qualified Account Universe = 46,620 accounts
+                                → Illustrative Qualified Account Universe = 46,620 accounts
                             </div>
                         </div>
 

@@ -5,6 +5,7 @@ export function formatInline(str: string): string {
         .replace(/\*\*(.*?)\*\*/g, '<strong style="color: var(--text-primary); font-weight: 600;">$1</strong>')
         .replace(/\*(.*?)\*/g, '<em>$1</em>')
         .replace(/`([^`]+)`/g, '<code style="background: var(--bg-tertiary); padding: 0.15rem 0.4rem; border-radius: var(--radius-sm); font-family: var(--font-mono); font-size: 0.85em; color: var(--accent-primary); border: 1px solid var(--border-color);">$1</code>')
+        .replace(/\[(.*?)\]\((https?:\/\/.*?)\)/g, '<a href="$2" target="_blank" rel="noopener noreferrer" style="color: var(--accent-primary); text-decoration: underline;">$1 ↗</a>')
         .replace(/\[(.*?)\]\((.*?)\)/g, '<a href="$2" style="color: var(--accent-primary); text-decoration: underline;">$1</a>');
 }
 
@@ -76,9 +77,7 @@ export default function FormattedContent({ content }: { content: string }) {
                                     <thead>
                                         <tr style={{ backgroundColor: 'var(--bg-tertiary)', borderBottom: '1px solid var(--border-color)' }}>
                                             {headerRow.map((cell, cIdx) => (
-                                                <th key={cIdx} style={{ padding: '0.75rem 1rem', textAlign: 'left', color: 'var(--text-primary)', fontWeight: 600 }}>
-                                                    {cell}
-                                                </th>
+                                                <th key={cIdx} style={{ padding: '0.75rem 1rem', textAlign: 'left', color: 'var(--text-primary)', fontWeight: 600 }} dangerouslySetInnerHTML={{ __html: formatInline(cell) }} />
                                             ))}
                                         </tr>
                                     </thead>
@@ -86,9 +85,7 @@ export default function FormattedContent({ content }: { content: string }) {
                                         {bodyRows.map((r, rIdx) => (
                                             <tr key={rIdx} style={{ borderBottom: '1px solid var(--border-color)' }}>
                                                 {r.map((cell, cIdx) => (
-                                                    <td key={cIdx} style={{ padding: '0.65rem 1rem', color: 'var(--text-secondary)' }}>
-                                                        {cell}
-                                                    </td>
+                                                    <td key={cIdx} style={{ padding: '0.65rem 1rem', color: 'var(--text-secondary)' }} dangerouslySetInnerHTML={{ __html: formatInline(cell) }} />
                                                 ))}
                                             </tr>
                                         ))}

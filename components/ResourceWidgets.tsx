@@ -21,14 +21,14 @@ export function TokenConverterWidget() {
 
     const tokens = Math.ceil(words * ratio);
 
-    // Approximate cost for 1k executions (November 2026 Frontier & Historical)
-    const costGpt6 = (tokens / 1000000) * 1.20;
-    const costSonnet55 = (tokens / 1000000) * 3.00;
-    const costCarbon = (tokens / 1000000) * 1.25;
-    const costLlama4 = (tokens / 1000000) * 0.18;
+    // Approximate cost for 1k executions (December 2026 Verified Official & Historical)
+    const costGpt6Sol = (tokens / 1000000) * 2.00;
+    const costSonnet55 = (tokens / 1000000) * 2.00;
+    const costCarbon = (tokens / 1000000) * 4.00;
+    const costLlama4 = (tokens / 1000000) * 0.08;
     const costGpt4o = (tokens / 1000000) * 2.50;
 
-    return { chars, words, tokens, costGpt6, costSonnet55, costCarbon, costLlama4, costGpt4o };
+    return { chars, words, tokens, costGpt6Sol, costSonnet55, costCarbon, costLlama4, costGpt4o };
   }, [text, textType]);
 
   return (
@@ -73,27 +73,27 @@ export function TokenConverterWidget() {
         </div>
       </div>
 
-      <h4 style={{ fontSize: '1.1rem', color: 'var(--text-primary)', marginBottom: '1rem' }}>Estimated API Input Cost (Per 1,000 Runs)</h4>
+      <h4 style={{ fontSize: '1.1rem', color: 'var(--text-primary)', marginBottom: '1rem' }}>Estimated API Input Cost (Per 1,000 Runs — Verified Dec 2026)</h4>
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: '1rem' }}>
         <div style={{ padding: '1rem', backgroundColor: 'var(--bg-primary)', border: '1px solid var(--accent-primary)', borderRadius: 'var(--radius-sm)' }}>
-          <span style={{ fontWeight: 'bold', color: 'var(--text-primary)' }}>GPT-6 Astra (Latest)</span>
-          <div style={{ fontSize: '1.25rem', color: 'var(--accent-primary)', marginTop: '0.25rem' }}>${stats.costGpt6.toFixed(4)}</div>
-          <span style={{ fontSize: '0.75rem', color: 'var(--text-secondary)' }}>At $1.20 / Million Tokens</span>
+          <span style={{ fontWeight: 'bold', color: 'var(--text-primary)' }}>GPT-6.2 Sol (Latest)</span>
+          <div style={{ fontSize: '1.25rem', color: 'var(--accent-primary)', marginTop: '0.25rem' }}>${stats.costGpt6Sol.toFixed(4)}</div>
+          <span style={{ fontSize: '0.75rem', color: 'var(--text-secondary)' }}>At $2.00 / Million Tokens</span>
         </div>
         <div style={{ padding: '1rem', backgroundColor: 'var(--bg-primary)', border: '1px solid var(--accent-primary)', borderRadius: 'var(--radius-sm)' }}>
           <span style={{ fontWeight: 'bold', color: 'var(--text-primary)' }}>Claude Sonnet 5.5 (Latest)</span>
           <div style={{ fontSize: '1.25rem', color: 'var(--accent-primary)', marginTop: '0.25rem' }}>${stats.costSonnet55.toFixed(4)}</div>
-          <span style={{ fontSize: '0.75rem', color: 'var(--text-secondary)' }}>At $3.00 / Million Tokens</span>
+          <span style={{ fontSize: '0.75rem', color: 'var(--text-secondary)' }}>At $2.00 / Million Tokens</span>
         </div>
         <div style={{ padding: '1rem', backgroundColor: 'var(--bg-primary)', border: '1px solid var(--accent-primary)', borderRadius: 'var(--radius-sm)' }}>
           <span style={{ fontWeight: 'bold', color: 'var(--text-primary)' }}>Gemini 4 Carbon (Latest)</span>
           <div style={{ fontSize: '1.25rem', color: 'var(--accent-primary)', marginTop: '0.25rem' }}>${stats.costCarbon.toFixed(4)}</div>
-          <span style={{ fontSize: '0.75rem', color: 'var(--text-secondary)' }}>At $1.25 / Million Tokens</span>
+          <span style={{ fontSize: '0.75rem', color: 'var(--text-secondary)' }}>At $4.00 / Million Tokens</span>
         </div>
         <div style={{ padding: '1rem', backgroundColor: 'var(--bg-primary)', border: '1px solid var(--border-color)', borderRadius: 'var(--radius-sm)' }}>
           <span style={{ fontWeight: 'bold', color: 'var(--text-primary)' }}>Meta Llama 4 Scout</span>
           <div style={{ fontSize: '1.25rem', color: 'var(--accent-primary)', marginTop: '0.25rem' }}>${stats.costLlama4.toFixed(4)}</div>
-          <span style={{ fontSize: '0.75rem', color: 'var(--text-secondary)' }}>At $0.18 / Million Tokens</span>
+          <span style={{ fontSize: '0.75rem', color: 'var(--text-secondary)' }}>At $0.08 / Million Tokens (Serverless)</span>
         </div>
         <div style={{ padding: '1rem', backgroundColor: 'var(--bg-primary)', border: '1px solid var(--border-color)', borderRadius: 'var(--radius-sm)', opacity: 0.85 }}>
           <span style={{ fontWeight: 'bold', color: 'var(--text-secondary)' }}>GPT-4o (Historical)</span>
@@ -109,16 +109,26 @@ export function TokenConverterWidget() {
 // 2. LLM PRICING MATRIX WIDGET
 // ─────────────────────────────────────────────────────────────────
 const MODEL_PRICING_DATA = [
-  // ── November 2026 Frontier Models ──
-  { name: 'GPT-6 Astra (Latest)', provider: 'OpenAI', context: '1.05M', input: 1.20, output: 4.80, cacheHit: 0.30 },
-  { name: 'Claude Sonnet 5.5 (Latest)', provider: 'Anthropic', context: '1M', input: 3.00, output: 15.00, cacheHit: 0.30 },
-  { name: 'Gemini 4 Carbon (Latest)', provider: 'Google', context: '1.05M', input: 1.25, output: 5.00, cacheHit: 0.31 },
-  { name: 'DeepSeek V4 Pro (Latest)', provider: 'DeepSeek', context: '131k', input: 0.25, output: 0.50, cacheHit: 0.025 },
-  { name: 'Meta Llama 4 Scout (Latest)', provider: 'Meta', context: '10M', input: 0.18, output: 0.55, cacheHit: 0.05 },
-  { name: 'Moonshot Kimi K3.1 Pro (Latest)', provider: 'Moonshot AI', context: '256k', input: 0.40, output: 1.20, cacheHit: 0.10 },
-  { name: 'Alibaba Qwen 4 Max (Latest)', provider: 'Alibaba', context: '1M', input: 0.80, output: 2.40, cacheHit: 0.20 },
-  { name: 'Claude Haiku 5.5 (Latest)', provider: 'Anthropic', context: '1M', input: 0.80, output: 4.00, cacheHit: 0.08 },
-  { name: 'GPT-6 Sol (Fast/Reasoning)', provider: 'OpenAI', context: '1.05M', input: 0.40, output: 1.60, cacheHit: 0.10 },
+  // ── December 2026 Verified Official Models ──
+  { name: 'GPT-6.2 Astra (Latest)', provider: 'OpenAI', context: '1.05M', input: 10.00, output: 50.00, cacheHit: 5.00 },
+  { name: 'GPT-6.2 Sol (Latest)', provider: 'OpenAI', context: '1.05M', input: 2.00, output: 10.00, cacheHit: 1.00 },
+  { name: 'GPT-6.1 Terra (Latest)', provider: 'OpenAI', context: '1.05M', input: 1.00, output: 5.00, cacheHit: 0.50 },
+  { name: 'GPT-6 Luna (Ultra-Budget)', provider: 'OpenAI', context: '1.05M', input: 0.10, output: 0.50, cacheHit: 0.05 },
+  { name: 'Claude Fable 5.2 (Latest)', provider: 'Anthropic', context: '1M', input: 8.00, output: 40.00, cacheHit: 0.20 },
+  { name: 'Claude Opus 5.5 (Latest)', provider: 'Anthropic', context: '1M', input: 4.00, output: 20.00, cacheHit: 0.20 },
+  { name: 'Claude Sonnet 5.5 (Latest)', provider: 'Anthropic', context: '1M', input: 2.00, output: 10.00, cacheHit: 0.10 },
+  { name: 'Claude Haiku 5.5 (≤100K)', provider: 'Anthropic', context: '1M', input: 0.10, output: 0.50, cacheHit: 0.01 },
+  { name: 'Gemini 4 Carbon (Standard)', provider: 'Google', context: '1.05M', input: 4.00, output: 20.00, cacheHit: 0.20 },
+  { name: 'Gemini 3.8 Flash (Intro Dec 2026)', provider: 'Google', context: '1.05M', input: 0.75, output: 3.75, cacheHit: 0.075 },
+  { name: 'Gemini 3.5 Flash-Lite (Latest)', provider: 'Google', context: '1.05M', input: 0.30, output: 2.50, cacheHit: 0.03 },
+  { name: 'DeepSeek V4 Pro (Peak)', provider: 'DeepSeek', context: '1M', input: 1.32, output: 3.96, cacheHit: 0.044 },
+  { name: 'DeepSeek V4 Pro (Off-Peak)', provider: 'DeepSeek', context: '1M', input: 0.66, output: 1.98, cacheHit: 0.022 },
+  { name: 'DeepSeek V4.1 Flash (Peak)', provider: 'DeepSeek', context: '1M', input: 0.30, output: 1.20, cacheHit: 0.006 },
+  { name: 'DeepSeek V4.1 Flash (Off-Peak)', provider: 'DeepSeek', context: '1M', input: 0.15, output: 0.60, cacheHit: 0.003 },
+  { name: 'Meta Llama 4 Scout (Serverless)', provider: 'Meta', context: '10M', input: 0.08, output: 0.24, cacheHit: 0.04 },
+  { name: 'Moonshot Kimi K3.1 Pro (Latest)', provider: 'Moonshot AI', context: '1M', input: 2.00, output: 10.00, cacheHit: 0.10 },
+  { name: 'Alibaba Qwen 4 Max (Latest)', provider: 'Alibaba', context: '1M', input: 1.60, output: 6.40, cacheHit: 0.20 },
+  { name: 'Mistral Large 4 (Standard)', provider: 'Mistral', context: '1M', input: 1.36, output: 4.18, cacheHit: 0.14 },
 
   // ── Historical & Previous Generation Models ──
   { name: 'DeepSeek V3 (Historical)', provider: 'DeepSeek', context: '128k', input: 0.14, output: 0.28, cacheHit: 0.014 },

@@ -434,7 +434,7 @@ function AiArticlePage({ article }: { article: any }) {
                     logo: { '@type': 'ImageObject', url: 'https://toolstrategyhub.com/brand/logo-main.png' }
                 },
                 datePublished: '2026-06-21',
-                dateModified: '2026-06-21',
+                dateModified: article.lastVerified || '2026-12-10',
                 mainEntityOfPage: { '@type': 'WebPage', '@id': `https://toolstrategyhub.com/guides/${article.slug}` }
             },
             {
@@ -478,6 +478,12 @@ function AiArticlePage({ article }: { article: any }) {
                 <p style={{ fontSize: '1.25rem', color: 'var(--text-secondary)', lineHeight: 1.6, maxWidth: '800px' }}>
                     {article.intro}
                 </p>
+                {article.lastVerified && (
+                    <div style={{ marginTop: '1.25rem', display: 'inline-flex', alignItems: 'center', gap: '0.5rem', padding: '0.35rem 0.85rem', backgroundColor: 'var(--bg-secondary)', border: '1px solid var(--border-color)', borderRadius: 'var(--radius-full)', fontSize: '0.82rem', color: 'var(--text-secondary)' }}>
+                        <span>Verified against official docs:</span>
+                        <strong style={{ color: 'var(--accent-primary)' }}>{article.lastVerified}</strong>
+                    </div>
+                )}
             </header>
 
             <div style={{ display: 'grid', gridTemplateColumns: '1fr 280px', gap: '4rem', alignItems: 'start' }}>

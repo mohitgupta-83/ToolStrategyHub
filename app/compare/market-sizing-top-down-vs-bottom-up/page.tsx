@@ -39,7 +39,7 @@ export default function MarketSizingCompare() {
         },
         {
             q: 'Can I use both methods in my pitch deck?',
-            a: 'Yes, and you should. Lead with top-down to establish macro context (e.g., "The project management software market is $6.7B and growing at 12% annually."), then immediately follow with bottom-up math to show how you reach your first $5M in ARR. This combination is the gold standard for Series A decks.'
+            a: 'Yes, and you should. Lead with top-down to establish macro context using a cited industry report (for example, an illustrative $6.7B category benchmark), then immediately follow with bottom-up unit math to show how you reach your first $5M in ARR. This combination is the gold standard for Series A decks.'
         },
         {
             q: 'How do I do bottom-up market sizing with no customers yet?',
@@ -57,7 +57,7 @@ export default function MarketSizingCompare() {
                 author: { '@type': 'Organization', name: 'ToolStrategyHub', url: 'https://toolstrategyhub.com' },
                 publisher: { '@type': 'Organization', name: 'ToolStrategyHub', url: 'https://toolstrategyhub.com' },
                 url: 'https://toolstrategyhub.com/compare/market-sizing-top-down-vs-bottom-up',
-                dateModified: '2026-11-01',
+                dateModified: '2026-12-10',
             },
             {
                 '@type': 'FAQPage',
@@ -130,8 +130,14 @@ export default function MarketSizingCompare() {
                             Top-Down vs Bottom-Up Market Sizing: Formulas &amp; Examples (2026)
                         </h1>
                         <p style={{ fontSize: '1.2rem', color: 'var(--text-secondary)', lineHeight: 1.75, maxWidth: '700px' }}>
-                            Both approaches serve a purpose — the mistake is using only one. This guide explains the formula for each method, shows when to apply each, walks through a real SaaS startup example, and gives you an interactive TAM/SAM/SOM calculator to run your own numbers.
+                            Both approaches serve a purpose — the mistake is using only one. This guide explains the formula for each method, shows when to apply each, walks through a worked SaaS scenario, and gives you an interactive TAM/SAM/SOM calculator to run your own numbers.
                         </p>
+                        <div style={{ marginTop: '1.25rem', padding: '1rem 1.25rem', backgroundColor: 'var(--bg-secondary)', border: '1px solid var(--border-color)', borderLeft: '3px solid var(--accent-primary)', borderRadius: 'var(--radius-sm)', fontSize: '0.875rem', color: 'var(--text-secondary)', lineHeight: 1.6 }}>
+                            <strong style={{ color: 'var(--text-primary)' }}>Editorial &amp; Methodology Note (Updated Dec 10, 2026):</strong> All company counts, ACVs, and market sizes used in the worked examples below ($6.7B macro benchmark, 87,000 companies, $125.3M TAM, and &ldquo;TaskFlow&rdquo;) are <strong style={{ color: 'var(--text-primary)' }}>illustrative hypothetical modeling assumptions</strong> to demonstrate the formulas step by step. For live investor decks, verify counts directly against primary sources such as the{' '}
+                            <a href="https://www.census.gov/programs-surveys/cbp.html" target="_blank" rel="noopener noreferrer" style={{ color: 'var(--accent-primary)', textDecoration: 'underline' }}>U.S. Census County Business Patterns (NAICS) ↗</a>,{' '}
+                            <a href="https://www.bls.gov/" target="_blank" rel="noopener noreferrer" style={{ color: 'var(--accent-primary)', textDecoration: 'underline' }}>BLS Industry Data ↗</a>, or{' '}
+                            <a href="https://www.sec.gov/edgar/searchedgar/companysearch" target="_blank" rel="noopener noreferrer" style={{ color: 'var(--accent-primary)', textDecoration: 'underline' }}>SEC EDGAR 10-K filings ↗</a>.
+                        </div>
                     </header>
 
                     {/* ── SECTION 1: TOP-DOWN ── */}
@@ -151,9 +157,9 @@ export default function MarketSizingCompare() {
                             <div>SOM = SAM × Estimated Market Share % (Year N)</div>
                         </div>
 
-                        <h3 style={h3Style}>Top-Down Example: Project Management SaaS</h3>
+                        <h3 style={h3Style}>Illustrative Top-Down Example: Project Management SaaS</h3>
                         <p style={pStyle}>
-                            Imagine you are building a project management tool specifically for remote engineering teams. A top-down analysis might look like this:
+                            Suppose you are building a project management tool specifically for remote engineering teams. Using a hypothetical macro benchmark to illustrate how top-down narrowing works:
                         </p>
                         <div style={{
                             border: '1px solid var(--border-color)',
@@ -166,16 +172,16 @@ export default function MarketSizingCompare() {
                                 <thead>
                                     <tr style={{ backgroundColor: 'var(--bg-secondary)', borderBottom: '2px solid var(--border-color)' }}>
                                         <th style={{ padding: '0.875rem 1rem', textAlign: 'left', color: 'var(--text-primary)', fontWeight: 700 }}>Layer</th>
-                                        <th style={{ padding: '0.875rem 1rem', textAlign: 'left', color: 'var(--text-primary)', fontWeight: 700 }}>Assumption</th>
-                                        <th style={{ padding: '0.875rem 1rem', textAlign: 'right', color: 'var(--text-primary)', fontWeight: 700 }}>Value</th>
+                                        <th style={{ padding: '0.875rem 1rem', textAlign: 'left', color: 'var(--text-primary)', fontWeight: 700 }}>Illustrative Assumption</th>
+                                        <th style={{ padding: '0.875rem 1rem', textAlign: 'right', color: 'var(--text-primary)', fontWeight: 700 }}>Modeled Value</th>
                                     </tr>
                                 </thead>
                                 <tbody>
                                     {[
-                                        ['TAM', 'Global project management software market (2026 Gartner)', '$6.7B'],
-                                        ['SAM', 'US & Canada English-speaking SaaS teams (~35% of global)', '$2.35B'],
-                                        ['SOM', 'Remote-first engineering teams specifically (~8% of SAM)', '$188M'],
-                                        ['Year 1 Target', '0.5% SOM with lean sales team', '$940K ARR'],
+                                        ['TAM', 'Illustrative global project management software market baseline (replace with your cited report)', '$6.7B'],
+                                        ['SAM', 'US & Canada English-speaking SaaS teams (assumed ~35% of global)', '$2.35B'],
+                                        ['SOM', 'Remote-first engineering teams specifically (assumed ~8% of SAM)', '$188M'],
+                                        ['Year 1 Target', 'Assumed 0.5% SOM capture with lean sales team', '$940K ARR'],
                                     ].map(([layer, assumption, value], i) => (
                                         <tr key={i} style={{ borderBottom: '1px solid var(--border-color)', backgroundColor: i % 2 === 0 ? 'transparent' : 'var(--bg-secondary)' }}>
                                             <td style={{ padding: '0.875rem 1rem', fontWeight: 700, color: 'var(--accent-primary)' }}>{layer}</td>
@@ -220,18 +226,18 @@ export default function MarketSizingCompare() {
                             <div>SOM = SAM × (Realistic Win Rate % Given Competition &amp; Resources)</div>
                         </div>
 
-                        <h3 style={h3Style}>Bottom-Up Example: Same Project Management SaaS</h3>
+                        <h3 style={h3Style}>Illustrative Bottom-Up Example: Same Project Management SaaS</h3>
                         <p style={pStyle}>
-                            Same product, now modeled bottom-up. This approach requires knowing your customer profile precisely:
+                            Using the same hypothetical product modeled bottom-up (replace the illustrative account count below with your exported Census NAICS or Sales Navigator headcount):
                         </p>
                         <div style={codeBlockStyle}>
-                            <div><strong>Customer profile:</strong> US startups with 10–200 employees using remote-first engineering teams</div>
-                            <div><strong>Total companies matching this profile (LinkedIn data):</strong> 87,000</div>
+                            <div><strong>Customer profile (ICP):</strong> US startups with 10–200 employees using remote-first engineering teams</div>
+                            <div><strong>Illustrative account pool matching ICP:</strong> 87,000 companies (hypothetical modeling input)</div>
                             <div><strong>ACV (Annual Contract Value):</strong> $1,440/year ($120/month × 12)</div>
                             <div style={{ borderTop: '1px solid var(--border-color)', marginTop: '0.75rem', paddingTop: '0.75rem' }}></div>
                             <div><strong>TAM</strong> = 87,000 companies × $1,440/yr = <span style={{ color: 'var(--accent-primary)' }}>$125.3M</span></div>
-                            <div><strong>SAM</strong> = 87,000 × 60% (companies actively using project tools) × $1,440 = <span style={{ color: 'var(--accent-primary)' }}>$75.2M</span></div>
-                            <div><strong>SOM Year 1</strong> = $75.2M × 2% (achievable with 3 SDRs + PLG) = <span style={{ color: 'var(--accent-primary)' }}>$1.5M ARR</span></div>
+                            <div><strong>SAM</strong> = 87,000 × 60% (assumed active tool buyers) × $1,440 = <span style={{ color: 'var(--accent-primary)' }}>$75.2M</span></div>
+                            <div><strong>SOM Year 1</strong> = $75.2M × 2% (modeled PLG + 3 SDR capacity) = <span style={{ color: 'var(--accent-primary)' }}>$1.5M ARR</span></div>
                         </div>
 
                         <p style={pStyle}>
@@ -325,13 +331,13 @@ export default function MarketSizingCompare() {
                             <div>Pricing: $12/seat/month → avg team size 15 seats → $180/month → $2,160 ACV</div>
                         </div>
 
-                        <h3 style={h3Style}>Step 2: Count the Market (Bottom-Up TAM)</h3>
+                        <h3 style={h3Style}>Step 2: Count the Market (Illustrative Bottom-Up TAM)</h3>
                         <div style={codeBlockStyle}>
-                            <div>LinkedIn search: "Tech startup, 11–200 employees, US, remote" → 142,000 companies</div>
-                            <div>Filter: VC-backed (AngelList/Crunchbase data) → 54,000 companies</div>
-                            <div>Filter: Engineering team exists (GitHub activity proxy) → 38,000 companies</div>
+                            <div>Illustrative filter 1: "Tech startup, 11–200 employees, US, remote" → 142,000 companies (hypothetical baseline)</div>
+                            <div>Illustrative filter 2: VC-backed filter → 54,000 companies</div>
+                            <div>Illustrative filter 3: Active engineering team proxy → 38,000 companies</div>
                             <div style={{ borderTop: '1px solid var(--border-color)', marginTop: '0.5rem', paddingTop: '0.5rem' }}></div>
-                            <div><strong>Bottom-Up TAM</strong> = 38,000 × $2,160 = <span style={{ color: 'var(--accent-primary)' }}>$82M</span></div>
+                            <div><strong>Illustrative Bottom-Up TAM</strong> = 38,000 × $2,160 = <span style={{ color: 'var(--accent-primary)' }}>$82M</span></div>
                         </div>
 
                         <h3 style={h3Style}>Step 3: Apply SAM and SOM Filters</h3>
