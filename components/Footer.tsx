@@ -55,7 +55,8 @@ export default function Footer() {
                             { name: "Money & Pricing", slug: "money-pricing" },
                             { name: "Strategy", slug: "strategy" },
                             { name: "Operations", slug: "operations" },
-                            { name: "Research", slug: "research" }
+                            { name: "Research", slug: "research" },
+                            { name: "Creators", slug: "creators" }
                         ].map(cat => (
                             <li key={cat.slug}><Link href={`/categories/${cat.slug}`} style={{ color: 'var(--text-secondary)', fontSize: '0.875rem', transition: 'color 0.2s ease' }}>{cat.name}</Link></li>
                         ))}
@@ -76,7 +77,9 @@ export default function Footer() {
                 <div>
                     <h4 style={{ marginBottom: '1.25rem', color: 'var(--text-primary)', fontSize: '0.875rem', textTransform: 'uppercase', letterSpacing: '0.05em' }}>Resources</h4>
                     <ul style={{ listStyle: 'none', display: 'flex', flexDirection: 'column', gap: '0.75rem' }}>
-                        <li><Link href="/blog" style={{ color: 'var(--text-secondary)', fontSize: '0.875rem', transition: 'color 0.2s ease' }}>Guides & Strategy</Link></li>
+                        <li><Link href="/guides" style={{ color: 'var(--text-secondary)', fontSize: '0.875rem', transition: 'color 0.2s ease' }}>Playbooks & Guides</Link></li>
+                        <li><Link href="/compare" style={{ color: 'var(--text-secondary)', fontSize: '0.875rem', transition: 'color 0.2s ease' }}>Comparisons</Link></li>
+                        <li><Link href="/blog" style={{ color: 'var(--text-secondary)', fontSize: '0.875rem', transition: 'color 0.2s ease' }}>Knowledge Hub</Link></li>
                         <li><Link href="/about" style={{ color: 'var(--text-secondary)', fontSize: '0.875rem', transition: 'color 0.2s ease' }}>About</Link></li>
                         <li><Link href="/privacy-policy" style={{ color: 'var(--text-secondary)', fontSize: '0.875rem', transition: 'color 0.2s ease' }}>Privacy Policy</Link></li>
                         <li><Link href="/terms-of-service" style={{ color: 'var(--text-secondary)', fontSize: '0.875rem', transition: 'color 0.2s ease' }}>Terms of Service</Link></li>

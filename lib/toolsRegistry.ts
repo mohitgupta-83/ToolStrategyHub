@@ -544,5 +544,85 @@ export const toolsRegistry: ToolRegistryItem[] = [
     "description": "Calculate the exact outreach volume needed to hit your revenue target by working backwards through your funnel conversion rates.",
     "featured": false,
     "popularityScore": 85
+  },
+  {
+    "name": "Break-Even Calculator",
+    "slug": "break-even-calculator",
+    "category": "Money & Pricing",
+    "description": "Calculate the exact number of units and revenue required to hit break-even with fixed and variable costs.",
+    "featured": true,
+    "popularityScore": 92
+  },
+  {
+    "name": "CAC Payback Period Calculator",
+    "slug": "cac-payback-calculator",
+    "category": "Money & Pricing",
+    "description": "Calculate your Customer Acquisition Cost (CAC) payback period in months and assess capital efficiency.",
+    "featured": false,
+    "popularityScore": 88
+  },
+  {
+    "name": "Conversion Rate Calculator",
+    "slug": "conversion-rate-calculator",
+    "category": "Money & Pricing",
+    "description": "Calculate funnel conversion rate, revenue per visitor, and uplift sensitivity from visitors and goals achieved.",
+    "featured": false,
+    "popularityScore": 89
+  },
+  {
+    "name": "Customer Lifetime Value Calculator",
+    "slug": "customer-lifetime-value-calculator",
+    "category": "Money & Pricing",
+    "description": "Calculate Customer Lifetime Value (LTV) and LTV/CAC ratio to evaluate SaaS and eCommerce unit economics.",
+    "featured": true,
+    "popularityScore": 93
+  },
+  {
+    "name": "Email Outreach Revenue Calculator",
+    "slug": "email-outreach-calculator",
+    "category": "Operations",
+    "description": "Model cold email domain capacity, reply rates, booked meetings, and expected deal revenue instantly.",
+    "featured": false,
+    "popularityScore": 84
+  },
+  {
+    "name": "Lead Generation ROI Calculator",
+    "slug": "lead-generation-roi-calculator",
+    "category": "Money & Pricing",
+    "description": "Calculate Lead Generation ROI, cost per qualified lead, and forecast pipeline revenue.",
+    "featured": false,
+    "popularityScore": 86
+  },
+  {
+    "name": "Market Opportunity Calculator",
+    "slug": "market-opportunity-calculator",
+    "category": "Research",
+    "description": "Calculate TAM, SAM, and SOM to quantify true addressable market opportunity for your product.",
+    "featured": false,
+    "popularityScore": 87
+  },
+  {
+    "name": "Marketing ROI Calculator",
+    "slug": "marketing-roi-calculator",
+    "category": "Money & Pricing",
+    "description": "Calculate Marketing ROI, ROAS, and net campaign profit across acquisition channels.",
+    "featured": true,
+    "popularityScore": 91
+  },
+  {
+    "name": "Product Pricing Simulator",
+    "slug": "product-pricing-simulator",
+    "category": "Money & Pricing",
+    "description": "Calculate suggested product pricing and margin tiers to achieve target gross profit.",
+    "featured": false,
+    "popularityScore": 85
+  },
+  {
+    "name": "Startup Burn Rate Calculator",
+    "slug": "startup-burn-rate-calculator",
+    "category": "Money & Pricing",
+    "description": "Calculate gross burn, net monthly burn rate, and exact cash runway in months.",
+    "featured": true,
+    "popularityScore": 94
   }
 ];

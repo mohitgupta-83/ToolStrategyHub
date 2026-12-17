@@ -1,10 +1,12 @@
 import { MetadataRoute } from 'next';
-import { getToolsList, getAllArticles } from '@/lib/contentRegistry';
+import { getSubstantiveArticles } from '@/lib/contentRegistry';
 import { toolsRegistry } from '@/lib/toolsRegistry';
-import { getAllArticleSlugs } from '@/lib/articleEngine';
 import { getAllAiArticleSlugs, getAllAiCompareSlugs, getAllAiResourceSlugs } from '@/lib/aiSeoRegistry';
 
 const BASE_URL = 'https://toolstrategyhub.com';
+
+const CORE_LAST_MODIFIED = new Date('2026-12-17T00:00:00Z');
+const GUIDE_LAST_MODIFIED = new Date('2026-11-15T00:00:00Z');
 
 const HUB_SLUGS = [
     'startup-tools',
@@ -21,9 +23,48 @@ const PILLAR_GUIDES = [
     'business-decision-making'
 ];
 
-const COMPARISON_TOPICS = ['spreadsheet', 'manual-method', 'alternative'];
+const STATIC_GUIDES = [
+    'best-free-llm-apis',
+    'best-startup-tools',
+    'best-strategy-for-startup-validation',
+    'business-calculators',
+    'business-planning-tools',
+    'business-valuation-multiples',
+    'common-mistakes-in-freelance-pricing',
+    'common-startup-financial-mistakes',
+    'creator-growth-tools',
+    'decision-making-tools',
+    'freelance-pricing-for-beginners',
+    'how-investors-value-startups',
+    'how-llm-pricing-works',
+    'how-much-ram-for-local-llms',
+    'how-to-build-a-startup-financial-model',
+    'how-to-calculate-break-even-point',
+    'how-to-calculate-conversion-rate',
+    'how-to-calculate-customer-lifetime-value',
+    'how-to-calculate-startup-runway',
+    'how-to-estimate-market-size',
+    'how-to-measure-marketing-roi',
+    'how-to-price-a-saas-product',
+    'how-to-reduce-token-costs',
+    'how-to-validate-startup-idea',
+    'how-to-value-a-business',
+    'ltv-cac-ratio-explained',
+    'market-research-tools',
+    'marketing-metrics-calculators',
+    'pricing-strategy-tools',
+    'product-strategy-tools',
+    'saas-pricing-mistakes',
+    'startup-finance-tools',
+    'startup-financial-metrics',
+    'startup-valuation-methods',
+    'tools-every-startup-founder-needs',
+    'tools-for-founders',
+    'what-are-ai-tokens',
+    'what-is-context-window',
+];
 
-const HARDCODED_COMPARES = [
+const STATIC_COMPARES = [
     'fixed-pricing-vs-usage-pricing',
     'ltv-vs-cac',
     'market-sizing-top-down-vs-bottom-up',
@@ -34,46 +75,40 @@ const HARDCODED_COMPARES = [
     'saas-pricing-vs-one-time-pricing',
     'startup-burn-rate-vs-runway',
     'startup-runway-calculator-vs-spreadsheet',
-    'saas-pricing-calculator-vs-excel',
-    'decision-matrix-builder-vs-gut-feeling'
 ];
 
 export default function sitemap(): MetadataRoute.Sitemap {
-    const now = new Date();
-
-    // 1. Static Core Pages
+    // 1. Static Core & Index Pages
     const staticPages: MetadataRoute.Sitemap = [
-        { url: `${BASE_URL}/`, lastModified: now, changeFrequency: 'daily', priority: 1.0 },
-        { url: `${BASE_URL}/tools`, lastModified: now, changeFrequency: 'weekly', priority: 0.9 },
-        { url: `${BASE_URL}/categories`, lastModified: now, changeFrequency: 'weekly', priority: 0.9 },
-        { url: `${BASE_URL}/ai-tools`, lastModified: now, changeFrequency: 'weekly', priority: 0.9 },
-        { url: `${BASE_URL}/ai-tools/llm-apis`, lastModified: now, changeFrequency: 'weekly', priority: 0.8 },
-        { url: `${BASE_URL}/ai-tools/agent-skills`, lastModified: now, changeFrequency: 'weekly', priority: 0.8 },
-        { url: `${BASE_URL}/ai-tools/free-apis`, lastModified: now, changeFrequency: 'weekly', priority: 0.8 },
-        { url: `${BASE_URL}/ai-tools/resources`, lastModified: now, changeFrequency: 'monthly', priority: 0.7 },
-        { url: `${BASE_URL}/ai-tools/ai-model-explorer`, lastModified: now, changeFrequency: 'daily', priority: 0.9 },
-        { url: `${BASE_URL}/ai-tools/token-calculator`, lastModified: now, changeFrequency: 'weekly', priority: 0.8 },
-        { url: `${BASE_URL}/ai-tools/llm-cost-calculator`, lastModified: now, changeFrequency: 'weekly', priority: 0.8 },
-        { url: `${BASE_URL}/ai-tools/ai-agent-cost-calculator`, lastModified: now, changeFrequency: 'weekly', priority: 0.8 },
-        { url: `${BASE_URL}/ai-tools/context-window-calculator`, lastModified: now, changeFrequency: 'weekly', priority: 0.8 },
-        { url: `${BASE_URL}/ai-tools/llm-ram-calculator`, lastModified: now, changeFrequency: 'weekly', priority: 0.8 },
-        { url: `${BASE_URL}/guides/what-are-ai-tokens`, lastModified: now, changeFrequency: 'weekly', priority: 0.7 },
-        { url: `${BASE_URL}/guides/how-llm-pricing-works`, lastModified: now, changeFrequency: 'weekly', priority: 0.7 },
-        { url: `${BASE_URL}/guides/how-to-reduce-token-costs`, lastModified: now, changeFrequency: 'weekly', priority: 0.7 },
-        { url: `${BASE_URL}/guides/what-is-context-window`, lastModified: now, changeFrequency: 'weekly', priority: 0.7 },
-        { url: `${BASE_URL}/guides/how-much-ram-for-local-llms`, lastModified: now, changeFrequency: 'weekly', priority: 0.7 },
+        { url: `${BASE_URL}/`, lastModified: CORE_LAST_MODIFIED, changeFrequency: 'daily', priority: 1.0 },
+        { url: `${BASE_URL}/tools`, lastModified: CORE_LAST_MODIFIED, changeFrequency: 'weekly', priority: 0.9 },
+        { url: `${BASE_URL}/categories`, lastModified: CORE_LAST_MODIFIED, changeFrequency: 'weekly', priority: 0.9 },
+        { url: `${BASE_URL}/guides`, lastModified: CORE_LAST_MODIFIED, changeFrequency: 'weekly', priority: 0.9 },
+        { url: `${BASE_URL}/compare`, lastModified: CORE_LAST_MODIFIED, changeFrequency: 'weekly', priority: 0.9 },
+        { url: `${BASE_URL}/blog`, lastModified: CORE_LAST_MODIFIED, changeFrequency: 'weekly', priority: 0.8 },
+        { url: `${BASE_URL}/ai-tools`, lastModified: CORE_LAST_MODIFIED, changeFrequency: 'weekly', priority: 0.9 },
+        { url: `${BASE_URL}/ai-tools/llm-apis`, lastModified: CORE_LAST_MODIFIED, changeFrequency: 'weekly', priority: 0.8 },
+        { url: `${BASE_URL}/ai-tools/agent-skills`, lastModified: CORE_LAST_MODIFIED, changeFrequency: 'weekly', priority: 0.8 },
+        { url: `${BASE_URL}/ai-tools/free-apis`, lastModified: CORE_LAST_MODIFIED, changeFrequency: 'weekly', priority: 0.8 },
+        { url: `${BASE_URL}/ai-tools/resources`, lastModified: CORE_LAST_MODIFIED, changeFrequency: 'monthly', priority: 0.7 },
+        { url: `${BASE_URL}/ai-tools/ai-model-explorer`, lastModified: CORE_LAST_MODIFIED, changeFrequency: 'daily', priority: 0.9 },
+        { url: `${BASE_URL}/ai-tools/token-calculator`, lastModified: CORE_LAST_MODIFIED, changeFrequency: 'weekly', priority: 0.8 },
+        { url: `${BASE_URL}/ai-tools/llm-cost-calculator`, lastModified: CORE_LAST_MODIFIED, changeFrequency: 'weekly', priority: 0.8 },
+        { url: `${BASE_URL}/ai-tools/ai-agent-cost-calculator`, lastModified: CORE_LAST_MODIFIED, changeFrequency: 'weekly', priority: 0.8 },
+        { url: `${BASE_URL}/ai-tools/context-window-calculator`, lastModified: CORE_LAST_MODIFIED, changeFrequency: 'weekly', priority: 0.8 },
+        { url: `${BASE_URL}/ai-tools/llm-ram-calculator`, lastModified: CORE_LAST_MODIFIED, changeFrequency: 'weekly', priority: 0.8 },
         ...HUB_SLUGS.map(slug => ({
             url: `${BASE_URL}/${slug}`,
-            lastModified: now,
+            lastModified: CORE_LAST_MODIFIED,
             changeFrequency: 'weekly' as const,
             priority: 0.9,
         }))
     ];
 
-    // 2. Tools Pages
+    // 2. Tools Pages (all 77 functional interactive tools)
     const toolPages: MetadataRoute.Sitemap = toolsRegistry.map((tool) => ({
         url: `${BASE_URL}/tools/${tool.slug}`,
-        lastModified: now,
+        lastModified: CORE_LAST_MODIFIED,
         changeFrequency: 'weekly',
         priority: tool.featured ? 0.8 : 0.7,
     }));
@@ -84,59 +119,50 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ));
     const categoryPages: MetadataRoute.Sitemap = dynamicCategories.map(slug => ({
         url: `${BASE_URL}/categories/${slug}`,
-        lastModified: now,
+        lastModified: CORE_LAST_MODIFIED,
         changeFrequency: 'weekly',
         priority: 0.9,
     }));
 
-    // 4. Comparison Pages
+    // 4. Curated Comparison Pages (no generic template clones)
     const comparisonPages: MetadataRoute.Sitemap = [
-        ...HARDCODED_COMPARES.map(slug => ({
+        ...STATIC_COMPARES.map(slug => ({
             url: `${BASE_URL}/compare/${slug}`,
-            lastModified: now,
+            lastModified: GUIDE_LAST_MODIFIED,
             changeFrequency: 'monthly' as const,
-            priority: 0.5,
+            priority: 0.7,
         })),
         ...getAllAiCompareSlugs().map(slug => ({
             url: `${BASE_URL}/compare/${slug}`,
-            lastModified: now,
+            lastModified: GUIDE_LAST_MODIFIED,
             changeFrequency: 'monthly' as const,
-            priority: 0.6,
+            priority: 0.7,
         })),
-        ...toolsRegistry.flatMap(tool =>
-            COMPARISON_TOPICS.map(topic => ({
-                url: `${BASE_URL}/compare/${tool.slug}-vs-${topic}`,
-                lastModified: now,
-                changeFrequency: 'monthly' as const,
-                priority: 0.5,
-            }))
-        )
     ];
 
-    // 5. Guides & Articles
-    const engineArticleSlugs = getAllArticleSlugs();
-    const legacyArticles = getAllArticles();
+    // 5. Curated Guides & Substantive Articles (no thin stubs or articleEngine clones)
+    const substantiveToolArticles = getSubstantiveArticles();
 
     const guidePages: MetadataRoute.Sitemap = [
         ...PILLAR_GUIDES.map(slug => ({
             url: `${BASE_URL}/guides/${slug}`,
-            lastModified: now,
-            changeFrequency: 'weekly' as const,
-            priority: 0.6,
-        })),
-        ...engineArticleSlugs.map(slug => ({
-            url: `${BASE_URL}/guides/${slug}`,
-            lastModified: now,
-            changeFrequency: 'weekly' as const,
-            priority: 0.6,
-        })),
-        ...getAllAiArticleSlugs().map(slug => ({
-            url: `${BASE_URL}/guides/${slug}`,
-            lastModified: now,
+            lastModified: GUIDE_LAST_MODIFIED,
             changeFrequency: 'weekly' as const,
             priority: 0.7,
         })),
-        ...legacyArticles.map(article => ({
+        ...STATIC_GUIDES.map(slug => ({
+            url: `${BASE_URL}/guides/${slug}`,
+            lastModified: GUIDE_LAST_MODIFIED,
+            changeFrequency: 'weekly' as const,
+            priority: 0.8,
+        })),
+        ...getAllAiArticleSlugs().map(slug => ({
+            url: `${BASE_URL}/guides/${slug}`,
+            lastModified: GUIDE_LAST_MODIFIED,
+            changeFrequency: 'weekly' as const,
+            priority: 0.8,
+        })),
+        ...substantiveToolArticles.map(article => ({
             url: `${BASE_URL}/tools/${article.toolSlug}/${article.slug}`,
             lastModified: new Date(article.lastUpdated),
             changeFrequency: 'weekly' as const,
@@ -147,7 +173,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     // 6. Resources Pages
     const resourcePages: MetadataRoute.Sitemap = getAllAiResourceSlugs().map(slug => ({
         url: `${BASE_URL}/resources/${slug}`,
-        lastModified: now,
+        lastModified: GUIDE_LAST_MODIFIED,
         changeFrequency: 'monthly' as const,
         priority: 0.7,
     }));

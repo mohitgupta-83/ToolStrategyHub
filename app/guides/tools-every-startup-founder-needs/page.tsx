@@ -129,7 +129,7 @@ export default function StartupFounderToolsGuide() {
                             <strong><Link href="/tools/product-pricing-simulator" style={{ color: 'var(--accent-primary)' }}>Tier Conversion Simulator</Link>:</strong> Visualize how the 'Decoy Effect' shifts user distribution toward your middle, more profitable tier.
                         </li>
                         <li>
-                            <strong><Link href="/tools/freemium-conversion-calculator" style={{ color: 'var(--accent-primary)' }}>Freemium Calculator</Link>:</strong> Are your free users bleeding you dry? See exactly how high your upgrade rate needs to be to turn a profit.
+                            <strong><Link href="/tools/conversion-rate-calculator" style={{ color: 'var(--accent-primary)' }}>Conversion Rate Calculator</Link>:</strong> Measure funnel efficiency from free signups to paid customers so you know exactly where users drop off.
                         </li>
                     </ul>
                     <p>

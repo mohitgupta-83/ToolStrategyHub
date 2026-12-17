@@ -1,13 +1,13 @@
 import { generatePageMetadata } from '@/lib/seo';
-import { toolsRegistry } from '@/lib/toolsRegistry';
-import { ARTICLE_TYPES, getAllArticleSlugs } from '@/lib/articleEngine';
+import { getSubstantiveArticles } from '@/lib/contentRegistry';
+import { aiSeoPages } from '@/lib/aiSeoRegistry';
 import Link from 'next/link';
 
 export const metadata = generatePageMetadata({
-    title: 'Strategy Guides & SEO Articles | ToolStrategyHub',
-    description: 'Browse 700+ strategy guides, beginner tutorials, tool comparisons, and authority pillars across startup validation, pricing, operations, and creator strategy.',
+    title: 'Strategy Guides, Playbooks & Deep Research | ToolStrategyHub',
+    description: 'Curated guides covering startup validation, unit economics, B2B SaaS pricing, market sizing, and AI LLM developer tooling.',
     path: '/blog',
-    keywords: ['strategy guides', 'startup guides', 'pricing tutorials', 'business decision guides'],
+    keywords: ['strategy guides', 'startup guides', 'pricing tutorials', 'llm developer guides'],
 });
 
 const PILLAR_GUIDES = [
@@ -17,71 +17,65 @@ const PILLAR_GUIDES = [
     { slug: 'business-decision-making', title: 'Frameworks for Business Decision Making', category: 'Strategy', description: 'Force a rules-engine onto your strategic roadmap.' },
 ];
 
-const ARTICLE_TYPE_LABELS: Record<string, string> = {
-    'ultra-long-tail': '🎯 Mistake-Prevention',
-    'beginner-guide': '📘 Beginner Guide',
-    'how-to': '⚙️ How-To',
-    'use-case': '👥 Use Case',
-    'comparison': '⚡ vs Comparison',
-    'industry-variant': '🏢 Industry Variant',
-    'mistakes': '⚠️ Common Mistakes',
-    'strategy': '📈 Strategy',
-    'alternatives': '🔍 Alternatives',
-    'ultimate-guide': '🏆 Ultimate Guide',
-};
-
-// Build article suffix helpers (must match articleEngine.ts)
-const ARTICLE_SUFFIX_FNS: Array<(slug: string) => string> = [
-    (s) => `how-to-use-${s}-without-mistakes`,
-    (s) => `${s}-for-beginners`,
-    (s) => `how-to-${s.replace(/-calculator$/, '').replace(/-builder$/, '').replace(/-tool$/, '')}-step-by-step`,
-    (s) => `${s}-for-startups-and-freelancers`,
-    (s) => `${s}-vs-spreadsheet`,
-    (s) => `${s}-for-agencies-and-saas`,
-    (s) => `common-mistakes-${s}`,
-    (s) => `best-strategy-${s}`,
-    (s) => `best-tools-for-${'' /* category based — not shown in preview */}`,
-    (s) => `ultimate-guide-${s}`,
+const CURATED_BUSINESS_GUIDES = [
+    { slug: 'how-to-validate-startup-idea', title: 'How to Validate a Startup Idea', category: 'Idea Validation' },
+    { slug: 'best-strategy-for-startup-validation', title: 'Best Strategy for Startup Validation', category: 'Idea Validation' },
+    { slug: 'how-to-estimate-market-size', title: 'How to Estimate Market Size (TAM/SAM/SOM)', category: 'Research' },
+    { slug: 'how-to-calculate-startup-runway', title: 'How to Calculate Startup Runway', category: 'Finance' },
+    { slug: 'how-to-build-a-startup-financial-model', title: 'How to Build a Startup Financial Model', category: 'Finance' },
+    { slug: 'common-startup-financial-mistakes', title: 'Common Startup Financial Mistakes', category: 'Finance' },
+    { slug: 'startup-financial-metrics', title: 'Core Startup Financial Metrics', category: 'Finance' },
+    { slug: 'how-to-price-a-saas-product', title: 'How to Price a SaaS Product', category: 'Pricing' },
+    { slug: 'saas-pricing-mistakes', title: 'SaaS Pricing Mistakes to Avoid', category: 'Pricing' },
+    { slug: 'ltv-cac-ratio-explained', title: 'LTV to CAC Ratio Explained', category: 'Pricing' },
+    { slug: 'how-to-calculate-break-even-point', title: 'How to Calculate Break-Even Point', category: 'Pricing' },
+    { slug: 'how-to-calculate-conversion-rate', title: 'How to Calculate Conversion Rate', category: 'Metrics' },
+    { slug: 'how-to-calculate-customer-lifetime-value', title: 'How to Calculate Customer Lifetime Value', category: 'Metrics' },
+    { slug: 'how-to-measure-marketing-roi', title: 'How to Measure Marketing ROI', category: 'Metrics' },
+    { slug: 'freelance-pricing-for-beginners', title: 'Freelance Pricing Guide for Beginners', category: 'Pricing' },
+    { slug: 'common-mistakes-in-freelance-pricing', title: 'Common Mistakes in Freelance Pricing', category: 'Pricing' },
+    { slug: 'how-to-value-a-business', title: 'How to Value a Business Step by Step', category: 'Valuation' },
+    { slug: 'startup-valuation-methods', title: 'Startup Valuation Methods Explained', category: 'Valuation' },
+    { slug: 'how-investors-value-startups', title: 'How Investors Value Startups', category: 'Valuation' },
+    { slug: 'business-valuation-multiples', title: 'Business Valuation Multiples Explained', category: 'Valuation' },
+    { slug: 'tools-every-startup-founder-needs', title: 'Tools Every Startup Founder Needs', category: 'Toolkits' },
+    { slug: 'tools-for-founders', title: 'Essential Tools for Founders', category: 'Toolkits' },
 ];
-
-// Pick a sample of tools to feature (high popularity)
-const FEATURED_TOOLS = toolsRegistry
-    .sort((a, b) => b.popularityScore - a.popularityScore)
-    .slice(0, 12);
 
 const jsonLd = {
     '@context': 'https://schema.org',
     '@type': 'CollectionPage',
-    name: 'Strategy Guides & SEO Articles | ToolStrategyHub',
-    description: 'Browse 700+ strategy guides, comparisons, and authority pillars.',
+    name: 'Strategy Guides, Playbooks & Deep Research | ToolStrategyHub',
+    description: 'Curated strategy guides, unit economics playbooks, and LLM engineering references.',
     url: 'https://toolstrategyhub.com/blog',
 };
 
 export default function BlogIndexPage() {
+    const aiGuides = Object.values(aiSeoPages).filter((p) => p.type === 'guide');
+    const substantiveToolGuides = getSubstantiveArticles();
+
     return (
         <div className="container" style={{ padding: '6rem 2rem' }}>
             <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
 
-            {/* Header */}
             <header className="stagger-1" style={{ textAlign: 'center', maxWidth: '800px', margin: '0 auto 5rem' }}>
                 <div className="pill" style={{ marginBottom: '1.5rem', display: 'inline-block' }}>Knowledge Hub</div>
                 <h1 style={{ fontSize: 'clamp(2.5rem, 5vw, 4.5rem)', marginBottom: '1.5rem', lineHeight: 1.1, letterSpacing: '-0.03em' }}>
-                    Strategy Guides &amp; Tool Articles
+                    Strategy Guides &amp; Technical Playbooks
                 </h1>
                 <p style={{ fontSize: '1.25rem', color: 'var(--text-secondary)', lineHeight: 1.6 }}>
-                    Over 700 algorithmically-generated and hand-crafted guides covering startup validation, pricing, operations, creator strategy, and research. No fluff — just actionable frameworks.
+                    Research-backed guides covering startup validation, SaaS pricing, market sizing, unit economics, and AI LLM API infrastructure.
                 </p>
                 <div style={{ display: 'flex', gap: '1rem', justifyContent: 'center', flexWrap: 'wrap', marginTop: '2rem' }}>
                     <Link href="/tools" className="btn" style={{ padding: '0.75rem 2rem' }}>Browse All Tools</Link>
-                    <Link href="/startup-tools" style={{ padding: '0.75rem 2rem', border: '1px solid var(--border-color)', borderRadius: 'var(--radius-full)', color: 'var(--text-primary)', textDecoration: 'none' }}>Startup Hub</Link>
-                    <Link href="/pricing-tools" style={{ padding: '0.75rem 2rem', border: '1px solid var(--border-color)', borderRadius: 'var(--radius-full)', color: 'var(--text-primary)', textDecoration: 'none' }}>Pricing Hub</Link>
+                    <Link href="/guides" style={{ padding: '0.75rem 2rem', border: '1px solid var(--border-color)', borderRadius: 'var(--radius-full)', color: 'var(--text-primary)', textDecoration: 'none' }}>Guides Directory</Link>
+                    <Link href="/compare" style={{ padding: '0.75rem 2rem', border: '1px solid var(--border-color)', borderRadius: 'var(--radius-full)', color: 'var(--text-primary)', textDecoration: 'none' }}>Comparisons Matrix</Link>
                 </div>
             </header>
 
-            {/* PILLAR GUIDES */}
             <section className="stagger-2" style={{ marginBottom: '5rem' }}>
                 <h2 style={{ fontSize: '2rem', marginBottom: '0.5rem' }}>Authority Pillar Guides</h2>
-                <p style={{ color: 'var(--text-secondary)', marginBottom: '2.5rem' }}>Long-form, 3000+ word authority columns covering foundational strategy topics.</p>
+                <p style={{ color: 'var(--text-secondary)', marginBottom: '2.5rem' }}>Core strategic frameworks paired directly with interactive decision calculators.</p>
                 <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(280px, 1fr))', gap: '2rem' }}>
                     {PILLAR_GUIDES.map(guide => (
                         <Link href={`/guides/${guide.slug}`} key={guide.slug} className="card" style={{ display: 'flex', flexDirection: 'column', padding: '2rem', border: '1px solid var(--border-color)', backgroundColor: 'var(--bg-secondary)', borderRadius: 'var(--radius-md)' }}>
@@ -94,51 +88,45 @@ export default function BlogIndexPage() {
                 </div>
             </section>
 
-            {/* ARTICLE TYPE EXPLANATION */}
-            <section className="stagger-2" style={{ marginBottom: '5rem', padding: '3rem', backgroundColor: 'var(--bg-secondary)', borderRadius: 'var(--radius-md)', border: '1px solid var(--border-color)' }}>
-                <h2 style={{ fontSize: '1.75rem', marginBottom: '1rem' }}>The 10-Article Keyword Ladder</h2>
-                <p style={{ color: 'var(--text-secondary)', marginBottom: '2rem', maxWidth: '700px', lineHeight: 1.6 }}>
-                    Every tool in our ecosystem has 10 dedicated articles, optimized to rank across the full keyword difficulty spectrum — from easy long-tail queries to high-competition authority keywords.
-                </p>
-                <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(200px, 1fr))', gap: '1rem' }}>
-                    {ARTICLE_TYPES.map((type, i) => (
-                        <div key={type} style={{ padding: '1rem', backgroundColor: 'var(--bg-primary)', borderRadius: 'var(--radius-sm)', border: '1px solid var(--border-color)' }}>
-                            <div style={{ fontSize: '0.75rem', color: 'var(--text-secondary)', marginBottom: '0.25rem' }}>Article {i + 1}</div>
-                            <div style={{ fontWeight: 'bold', color: 'var(--text-primary)', fontSize: '0.9rem' }}>{ARTICLE_TYPE_LABELS[type]}</div>
-                        </div>
+            <section className="stagger-2" style={{ marginBottom: '5rem' }}>
+                <h2 style={{ fontSize: '2rem', marginBottom: '0.5rem' }}>Business, SaaS &amp; Financial Modeling Playbooks</h2>
+                <p style={{ color: 'var(--text-secondary)', marginBottom: '2rem' }}>Step-by-step formulas, validation protocols, and unit-economics breakdowns.</p>
+                <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(280px, 1fr))', gap: '1.25rem' }}>
+                    {CURATED_BUSINESS_GUIDES.map(guide => (
+                        <Link href={`/guides/${guide.slug}`} key={guide.slug} style={{ display: 'flex', flexDirection: 'column', padding: '1.25rem', border: '1px solid var(--border-color)', backgroundColor: 'var(--bg-secondary)', borderRadius: 'var(--radius-md)', textDecoration: 'none' }}>
+                            <span style={{ fontSize: '0.75rem', color: 'var(--accent-primary)', fontWeight: 600, marginBottom: '0.4rem' }}>{guide.category}</span>
+                            <span style={{ fontWeight: 600, color: 'var(--text-primary)', lineHeight: 1.4 }}>{guide.title}</span>
+                        </Link>
                     ))}
                 </div>
             </section>
 
-            {/* BROWSE BY TOOL */}
             <section className="stagger-3" style={{ marginBottom: '5rem' }}>
-                <h2 style={{ fontSize: '2rem', marginBottom: '0.5rem' }}>Browse Articles by Tool</h2>
-                <p style={{ color: 'var(--text-secondary)', marginBottom: '2.5rem' }}>Each tool below has 10 articles from beginner guides to ultimate references.</p>
-                <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(260px, 1fr))', gap: '1.5rem' }}>
-                    {FEATURED_TOOLS.map(tool => (
-                        <div key={tool.slug} style={{ padding: '1.5rem', border: '1px solid var(--border-color)', backgroundColor: 'var(--bg-secondary)', borderRadius: 'var(--radius-md)' }}>
-                            <span className="pill" style={{ fontSize: '0.65rem', marginBottom: '0.75rem', display: 'inline-block' }}>{tool.category}</span>
-                            <h3 style={{ fontSize: '1.1rem', marginBottom: '1rem', color: 'var(--text-primary)' }}>{tool.name}</h3>
-                            <div style={{ display: 'flex', flexDirection: 'column', gap: '0.4rem' }}>
-                                <Link href={`/guides/${tool.slug}-for-beginners`} style={{ fontSize: '0.8rem', color: 'var(--accent-primary)', textDecoration: 'underline' }}>📘 Beginner Guide</Link>
-                                <Link href={`/guides/common-mistakes-${tool.slug}`} style={{ fontSize: '0.8rem', color: 'var(--accent-primary)', textDecoration: 'underline' }}>⚠️ Common Mistakes</Link>
-                                <Link href={`/guides/${tool.slug}-vs-spreadsheet`} style={{ fontSize: '0.8rem', color: 'var(--accent-primary)', textDecoration: 'underline' }}>⚡ vs Spreadsheet</Link>
-                                <Link href={`/guides/ultimate-guide-${tool.slug}`} style={{ fontSize: '0.8rem', color: 'var(--accent-primary)', textDecoration: 'underline' }}>🏆 Ultimate Guide</Link>
-                                <Link href={`/tools/${tool.slug}`} style={{ fontSize: '0.8rem', color: 'var(--text-secondary)', marginTop: '0.25rem' }}>→ Launch Tool</Link>
-                            </div>
-                        </div>
+                <h2 style={{ fontSize: '2rem', marginBottom: '0.5rem' }}>AI, LLM Pricing &amp; Developer Engineering Guides</h2>
+                <p style={{ color: 'var(--text-secondary)', marginBottom: '2rem' }}>Verified guides on free LLM APIs, token pricing, context windows, and agent operating costs.</p>
+                <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(280px, 1fr))', gap: '1.25rem' }}>
+                    {aiGuides.map(guide => (
+                        <Link href={`/guides/${guide.slug}`} key={guide.slug} style={{ display: 'flex', flexDirection: 'column', padding: '1.25rem', border: '1px solid var(--border-color)', backgroundColor: 'var(--bg-secondary)', borderRadius: 'var(--radius-md)', textDecoration: 'none' }}>
+                            <span style={{ fontSize: '0.75rem', color: 'var(--accent-primary)', fontWeight: 600, marginBottom: '0.4rem' }}>{guide.pill}</span>
+                            <span style={{ fontWeight: 600, color: 'var(--text-primary)', lineHeight: 1.4 }}>{guide.title}</span>
+                        </Link>
                     ))}
                 </div>
-
-                {toolsRegistry.length > 12 && (
-                    <p style={{ textAlign: 'center', marginTop: '2.5rem', color: 'var(--text-secondary)' }}>
-                        Showing 12 of {toolsRegistry.length} tools.{' '}
-                        <Link href="/tools" style={{ color: 'var(--accent-primary)', textDecoration: 'underline' }}>Browse all {toolsRegistry.length} tools →</Link>
-                    </p>
-                )}
             </section>
 
-            {/* BOTTOM CTAs */}
+            <section className="stagger-3" style={{ marginBottom: '5rem' }}>
+                <h2 style={{ fontSize: '2rem', marginBottom: '0.5rem' }}>In-Depth Tool Walkthroughs &amp; Case Studies</h2>
+                <p style={{ color: 'var(--text-secondary)', marginBottom: '2rem' }}>Complete quantitative walkthroughs paired with each calculator.</p>
+                <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(280px, 1fr))', gap: '1.25rem' }}>
+                    {substantiveToolGuides.map(article => (
+                        <Link href={`/tools/${article.toolSlug}/${article.slug}`} key={`${article.toolSlug}-${article.slug}`} style={{ display: 'flex', flexDirection: 'column', padding: '1.25rem', border: '1px solid var(--border-color)', backgroundColor: 'var(--bg-secondary)', borderRadius: 'var(--radius-md)', textDecoration: 'none' }}>
+                            <span style={{ fontWeight: 600, color: 'var(--text-primary)', lineHeight: 1.4, marginBottom: '0.4rem' }}>{article.title}</span>
+                            <span style={{ fontSize: '0.85rem', color: 'var(--text-secondary)', lineHeight: 1.4 }}>{article.description}</span>
+                        </Link>
+                    ))}
+                </div>
+            </section>
+
             <section className="stagger-4" style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(280px, 1fr))', gap: '2rem' }}>
                 {[
                     { href: '/startup-tools', label: 'Startup Tools Hub', desc: 'Idea validation, runway, and MVPs.' },

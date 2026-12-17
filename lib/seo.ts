@@ -5,17 +5,20 @@ type MetadataProps = {
     description: string;
     path: string;
     keywords?: string[];
+    noIndex?: boolean;
 };
 
 export const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || "https://toolstrategyhub.com";
 
-export function generatePageMetadata({ title, description, path, keywords = [] }: MetadataProps): Metadata {
+export function generatePageMetadata({ title, description, path, keywords = [], noIndex = false }: MetadataProps): Metadata {
     const url = `${SITE_URL}${path}`;
+    const fullTitle = title.includes("ToolStrategyHub") ? title : `${title} | ToolStrategyHub`;
 
     return {
-        title: `${title} | ToolStrategyHub`,
+        title: fullTitle,
         description,
         keywords,
+        ...(noIndex ? { robots: { index: false, follow: true } } : {}),
         alternates: {
             canonical: url,
         },

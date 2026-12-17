@@ -155,8 +155,6 @@ export default function AIToolLayout({
 
     return (
         <article className="container stagger-1" style={{ position: 'relative', padding: '6rem 2rem' }}>
-            <link rel="canonical" href={`https://toolstrategyhub.com/ai-tools/${slug}`} />
-            
             {/* JSON-LD Schemas */}
             <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }} />
             <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(appSchema) }} />

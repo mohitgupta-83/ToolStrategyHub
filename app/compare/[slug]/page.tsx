@@ -28,7 +28,8 @@ export function generateMetadata({ params }: { params: { slug: string } }) {
         title: `${tool.name} vs ${formattedTopic} | Detailed 2026 Comparison`,
         description: `Compare ${tool.name} against ${formattedTopic}. Why using mathematical algorithms beats traditional ${formattedTopic.toLowerCase()} to save time and money.`,
         path: `/compare/${params.slug}`,
-        keywords: [`${tool.name.toLowerCase()} vs ${formattedTopic.toLowerCase()}`, `alternative to ${formattedTopic.toLowerCase()}`]
+        keywords: [`${tool.name.toLowerCase()} vs ${formattedTopic.toLowerCase()}`, `alternative to ${formattedTopic.toLowerCase()}`],
+        noIndex: true,
     });
 }
 

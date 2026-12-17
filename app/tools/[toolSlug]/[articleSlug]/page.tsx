@@ -4,6 +4,7 @@ import {
     getArticleBySlug,
     getToolBySlug,
     getToolsList,
+    isSubstantiveArticle,
 } from '@/lib/contentRegistry';
 import { toolsRegistry } from '@/lib/toolsRegistry';
 import { generateArticleSchema, generateBreadcrumbSchema, generatePageMetadata } from '@/lib/seo';
@@ -71,6 +72,7 @@ export async function generateMetadata({ params }: Props) {
             description: article.description,
             path: `/tools/${params.toolSlug}/${article.slug}`,
             keywords: [article.keyword],
+            noIndex: !isSubstantiveArticle(article),
         });
     }
 
@@ -84,6 +86,7 @@ export async function generateMetadata({ params }: Props) {
             description: `How to use the ${tool.name} specifically for ${formattedUseCase.toLowerCase()}. Free calculator. No account required.`,
             path: `/tools/${params.toolSlug}/${params.articleSlug}`,
             keywords: [`${tool.name.toLowerCase()} ${formattedUseCase.toLowerCase()}`, `${formattedUseCase.toLowerCase()} strategy`],
+            noIndex: true,
         });
     }
 

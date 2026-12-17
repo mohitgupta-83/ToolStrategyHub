@@ -117,15 +117,46 @@ export default function DynamicCategoryPage({ params }: { params: { slug: string
                     Master the theoretical frameworks behind these tools by reading our foundational guides and use cases.
                 </p>
                 <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(250px, 1fr))', gap: '1.5rem' }}>
-                    <Link href={`/guides/best-strategy-for-${params.slug}`} className="btn btn-secondary" style={{ textAlign: 'left', display: 'block', textDecoration: 'none' }}>
-                        Best Strategy for {categoryName} ↗
-                    </Link>
-                    <Link href={`/guides/common-mistakes-in-${params.slug}`} className="btn btn-secondary" style={{ textAlign: 'left', display: 'block', textDecoration: 'none' }}>
-                        Common Mistakes in {categoryName} ↗
-                    </Link>
-                    <Link href={`/guides/how-to-validate-${params.slug}`} className="btn btn-secondary" style={{ textAlign: 'left', display: 'block', textDecoration: 'none' }}>
-                        How to Validate {categoryName} Models ↗
-                    </Link>
+                    {(({
+                        'idea-validation': [
+                            { href: '/guides/how-to-validate-startup-idea', label: 'How to Validate a Startup Idea' },
+                            { href: '/guides/best-strategy-for-startup-validation', label: 'Startup Validation Strategy Playbook' },
+                            { href: '/startup-tools', label: 'Startup Validation Hub' },
+                        ],
+                        'money-pricing': [
+                            { href: '/guides/how-to-price-a-saas-product', label: 'How to Price a SaaS Product' },
+                            { href: '/guides/saas-pricing-mistakes', label: 'Common SaaS Pricing Mistakes' },
+                            { href: '/pricing-tools', label: 'Money & Pricing Hub' },
+                        ],
+                        'strategy': [
+                            { href: '/guides/decision-making-tools', label: 'Decision-Making Frameworks' },
+                            { href: '/guides/product-strategy-tools', label: 'Product Strategy Guide' },
+                            { href: '/startup-tools', label: 'Startup Strategy Hub' },
+                        ],
+                        'operations': [
+                            { href: '/guides/business-planning-tools', label: 'Business Planning & Workflows' },
+                            { href: '/guides/how-to-build-a-startup-financial-model', label: 'Build a Financial Model' },
+                            { href: '/operations-tools', label: 'Operations & Productivity Hub' },
+                        ],
+                        'research': [
+                            { href: '/guides/market-research-tools', label: 'Market Research Tools Guide' },
+                            { href: '/guides/how-to-estimate-market-size', label: 'How to Estimate Market Size' },
+                            { href: '/research-tools', label: 'Research & Discovery Hub' },
+                        ],
+                        'creators': [
+                            { href: '/guides/creator-growth-tools', label: 'Creator Growth Strategies' },
+                            { href: '/guides/creator-monetization', label: 'Creator Monetization Guide' },
+                            { href: '/creator-tools', label: 'Creator Economy Hub' },
+                        ],
+                    } as Record<string, { href: string; label: string }[]>)[params.slug] || [
+                        { href: '/guides', label: 'Authority Pillar Guides' },
+                        { href: '/blog', label: 'Strategy Guides Library' },
+                        { href: '/tools', label: 'All Decision Tools' },
+                    ]).map((link) => (
+                        <Link key={link.href} href={link.href} className="btn btn-secondary" style={{ textAlign: 'left', display: 'block', textDecoration: 'none' }}>
+                            {link.label} ↗
+                        </Link>
+                    ))}
                 </div>
             </section>
 

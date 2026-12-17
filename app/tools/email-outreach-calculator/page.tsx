@@ -106,8 +106,9 @@ export default function EmailOutreachCalculator() {
             <h3>Relevant Links</h3>
             <ul>
                 <li><Link href="/">Homepage</Link></li>
-                <li><Link href="/guides/cold-email-outreach-strategy">Cold Email Outreach Strategy</Link></li>
-                <li><Link href="/guides/improve-email-reply-rates">How to Improve Email Reply Rates</Link></li>
+                <li><Link href="/tools/cold-email-revenue-calculator">Cold Email Revenue Calculator</Link></li>
+                <li><Link href="/tools/outreach-funnel-calculator">Outreach Funnel Calculator</Link></li>
+                <li><Link href="/guides/how-to-measure-marketing-roi">How to Measure Marketing ROI</Link></li>
                 <li><Link href="/tools/freelance-rate-calculator">Freelance Rate Calculator</Link></li>
                 <li><Link href="/tools/workflow-cost-calculator">Workflow Cost Calculator</Link></li>
             </ul>

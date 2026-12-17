@@ -17,7 +17,7 @@ const PILLAR_GUIDES: Record<string, {
         category: 'Idea Validation',
         title: 'The Ultimate Guide to Startup Validation',
         keyword: 'startup validation',
-        description: 'A 3000-word deep dive into algorithmically validating your startup idea before writing code.',
+        description: 'A tactical guide to algorithmically validating your startup idea before writing code using deterministic calculators and competitive matrices.',
         overview: '90% of startups fail because they build a product nobody wants. This guide maps out how to replace emotional validation with mathematical rigor using deterministic calculators and competitive matrices.',
     },
     'pricing-strategy': {
@@ -84,6 +84,7 @@ export function generateMetadata({ params }: { params: { slug: string } }) {
             description: article.metaDescription,
             path: `/guides/${params.slug}`,
             keywords: [article.primaryKeyword, ...article.longTailKeywords.slice(0, 3)],
+            noIndex: true,
         });
     }
 

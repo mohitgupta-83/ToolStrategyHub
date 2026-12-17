@@ -52,12 +52,7 @@ export default function Home() {
     "@context": "https://schema.org",
     "@type": "WebSite",
     "name": "ToolStrategyHub",
-    "url": "https://toolstrategyhub.com",
-    "potentialAction": {
-      "@type": "SearchAction",
-      "target": "https://toolstrategyhub.com/search?q={search_term_string}",
-      "query-input": "required name=search_term_string"
-    }
+    "url": "https://toolstrategyhub.com"
   };
 
   return (

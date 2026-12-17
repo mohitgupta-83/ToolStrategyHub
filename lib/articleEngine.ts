@@ -386,10 +386,10 @@ function buildContent(
 
         // ── 7. MISTAKES ─────────────────────────────────────────────────
         case 'mistakes': return {
-            title: `7 Common Mistakes in ${cat} That Destroy Profit Margins`,
-            h1: `7 Costly ${cat} Mistakes That Destroy Profit Margins (And How to Fix Each One)`,
-            metaDescription: `The 7 most expensive ${cat.toLowerCase()} mistakes that operators make at every business stage. Each error explained with its exact financial impact and a deterministic fix.`,
-            primaryKeyword: `common mistakes ${cat.toLowerCase()}`,
+            title: `7 Common ${name} Mistakes That Destroy Profit Margins`,
+            h1: `7 Costly ${name} & ${cat} Mistakes That Destroy Profit Margins`,
+            metaDescription: `The 7 most expensive ${name.toLowerCase()} and ${cat.toLowerCase()} mistakes that operators make. Each error explained with its financial impact and a deterministic fix.`,
+            primaryKeyword: `common mistakes ${name.toLowerCase()}`,
             longTailKeywords: [
                 `${cat.toLowerCase()} mistakes to avoid`,
                 `${name.toLowerCase()} errors`,
@@ -433,10 +433,10 @@ function buildContent(
 
         // ── 8. STRATEGY ─────────────────────────────────────────────────
         case 'strategy': return {
-            title: `Best Strategy for ${cat} in 2026 — Data-Driven Playbook`,
-            h1: `The Data-Driven ${cat} Strategy Playbook for 2026`,
-            metaDescription: `A complete ${cat.toLowerCase()} strategy framework using deterministic algorithms and market-tested formulas. Stop guessing — start executing with mathematical precision.`,
-            primaryKeyword: `best strategy ${cat.toLowerCase()}`,
+            title: `Best Strategy for ${name} (${cat}) in 2026`,
+            h1: `The Data-Driven ${name} (${cat}) Strategy Playbook for 2026`,
+            metaDescription: `A complete ${name.toLowerCase()} and ${cat.toLowerCase()} strategy framework using deterministic algorithms and market-tested formulas. Stop guessing — start executing cleanly.`,
+            primaryKeyword: `best strategy ${name.toLowerCase()}`,
             longTailKeywords: [
                 `${cat.toLowerCase()} strategy framework`,
                 `${cat.toLowerCase()} planning strategy`,

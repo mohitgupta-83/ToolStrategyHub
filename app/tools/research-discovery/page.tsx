@@ -67,7 +67,10 @@ export default function ResearchDiscoveryHub() {
     );
 }
 
-export const metadata = {
-    title: "Research & Discovery Hub | ToolStrategyHub",
+import { generatePageMetadata } from "@/lib/seo";
+
+export const metadata = generatePageMetadata({
+    title: "Research & Discovery Hub",
     description: "Deep research tools for analyzing pain points, keyword opportunities, and market readiness.",
-};
+    path: "/tools/research-discovery",
+});

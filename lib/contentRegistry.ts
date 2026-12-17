@@ -328,6 +328,22 @@ export function getAllArticles(): SEOArticle[] {
     return [...ARTICLES, ...NEW_ARTICLES];
 }
 
+export function getArticleWordCount(article: SEOArticle): number {
+    return article.content
+        .replace(/<[^>]+>/g, " ")
+        .trim()
+        .split(/\s+/)
+        .filter(Boolean).length;
+}
+
+export function isSubstantiveArticle(article: SEOArticle): boolean {
+    return getArticleWordCount(article) >= 150;
+}
+
+export function getSubstantiveArticles(): SEOArticle[] {
+    return getAllArticles().filter(isSubstantiveArticle);
+}
+
 export function getArticlesForTool(toolSlug: string): SEOArticle[] {
     return getAllArticles().filter(a => a.toolSlug === toolSlug);
 }

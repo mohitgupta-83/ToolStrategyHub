@@ -58,7 +58,10 @@ export default function OperationsProductivityHub() {
     );
 }
 
-export const metadata = {
-    title: "Operations & Productivity Tools | ToolStrategyHub",
+import { generatePageMetadata } from "@/lib/seo";
+
+export const metadata = generatePageMetadata({
+    title: "Operations & Productivity Tools",
     description: "Systems, calculators, and matrix tools for managing teams and prioritizing tasks.",
-};
+    path: "/tools/operations-productivity",
+});

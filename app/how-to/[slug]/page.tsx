@@ -3,21 +3,20 @@ import { notFound } from 'next/navigation';
 import { generatePageMetadata } from '@/lib/seo';
 import Link from 'next/link';
 
+const ALLOWED_HOWTO_MAP: Record<string, string> = {
+    'calculate-startup-runway': 'startup-runway-calculator',
+    'calculate-freelance-rate': 'freelance-rate-calculator',
+    'validate-startup-idea': 'startup-idea-validator',
+    'price-a-saas-product': 'saas-pricing-calculator',
+    'build-a-decision-matrix': 'decision-matrix-builder',
+};
+
 export function generateMetadata({ params }: { params: { slug: string } }) {
-    // Attempt to map the problem slug to a tool
-    // e.g., "calculate-startup-runway" -> "startup-runway-calculator" 
-    const isCalculate = params.slug.startsWith('calculate-');
-    const isPrice = params.slug.startsWith('price-');
-    let toolTarget = "";
+    const toolTarget = ALLOWED_HOWTO_MAP[params.slug];
+    if (!toolTarget) return {};
 
-    if (params.slug.includes('runway')) toolTarget = 'startup-runway-calculator';
-    else if (params.slug.includes('freelance') || params.slug.includes('rate')) toolTarget = 'freelance-rate-calculator';
-    else if (params.slug.includes('idea') || params.slug.includes('validate')) toolTarget = 'startup-idea-validator';
-    else if (params.slug.includes('margin') || params.slug.includes('pricing') || params.slug.includes('saas')) toolTarget = 'saas-pricing-calculator';
-    else if (params.slug.includes('decision')) toolTarget = 'decision-matrix-builder';
-    else toolTarget = toolsRegistry[0].slug;
-
-    const tool = toolsRegistry.find(t => t.slug === toolTarget) || toolsRegistry[0];
+    const tool = toolsRegistry.find(t => t.slug === toolTarget);
+    if (!tool) return {};
 
     const formattedProblem = params.slug.split('-').map(w => w.charAt(0).toUpperCase() + w.slice(1)).join(' ');
 
@@ -30,15 +29,15 @@ export function generateMetadata({ params }: { params: { slug: string } }) {
 }
 
 export default function HowToPage({ params }: { params: { slug: string } }) {
-    let toolTarget = "";
-    if (params.slug.includes('runway')) toolTarget = 'startup-runway-calculator';
-    else if (params.slug.includes('freelance') || params.slug.includes('rate')) toolTarget = 'freelance-rate-calculator';
-    else if (params.slug.includes('idea') || params.slug.includes('validate')) toolTarget = 'startup-idea-validator';
-    else if (params.slug.includes('margin') || params.slug.includes('pricing') || params.slug.includes('saas')) toolTarget = 'saas-pricing-calculator';
-    else if (params.slug.includes('decision')) toolTarget = 'decision-matrix-builder';
-    else toolTarget = toolsRegistry[Math.floor(Math.random() * 5)].slug;
+    const toolTarget = ALLOWED_HOWTO_MAP[params.slug];
+    if (!toolTarget) {
+        notFound();
+    }
 
-    const tool = toolsRegistry.find(t => t.slug === toolTarget) || toolsRegistry[0];
+    const tool = toolsRegistry.find(t => t.slug === toolTarget);
+    if (!tool) {
+        notFound();
+    }
     const formattedProblem = params.slug.split('-').map(w => w.charAt(0).toUpperCase() + w.slice(1)).join(' ');
     const hubSlug = tool.category.toLowerCase().replace(/[^a-z0-9]+/g, '-') === "money-pricing" ? "pricing-tools" : "startup-tools";
 

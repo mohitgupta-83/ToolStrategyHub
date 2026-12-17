@@ -59,7 +59,10 @@ export default function IdeaValidationHub() {
     );
 }
 
-export const metadata = {
-    title: "Idea & Validation Tools | ToolStrategyHub",
+import { generatePageMetadata } from "@/lib/seo";
+
+export const metadata = generatePageMetadata({
+    title: "Idea & Validation Tools",
     description: "A comprehensive suite of tools for validating startup ideas, calculating PMF, and prioritizing product features.",
-};
+    path: "/tools/idea-validation",
+});

@@ -58,7 +58,10 @@ export default function BuildersCreatorsHub() {
     );
 }
 
-export const metadata = {
-    title: "Creators & Builders Tools | ToolStrategyHub",
+import { generatePageMetadata } from "@/lib/seo";
+
+export const metadata = generatePageMetadata({
+    title: "Creators & Builders Tools",
     description: "Calculators and tools for audience growth, monetization modeling, and YouTube validation.",
-};
+    path: "/tools/builders-creators",
+});
