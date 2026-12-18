@@ -2,8 +2,8 @@ import { Metadata } from 'next';
 import Link from 'next/link';
 
 export const metadata: Metadata = {
-    title: 'Market Research Tools for Startups | Startup Research Hub',
-    description: 'The ultimate guide to market research for founders. Estimate market size, analyze competitors, score niches, and discover high-intent opportunities.',
+    title: 'Best Market Research & Analysis Tools (2026 Free Calculators)',
+    description: 'Free market research analysis tools to estimate TAM/SAM/SOM, score niche saturation, map competitor gaps, and discover real customer pain points in your browser.',
     alternates: {
         canonical: 'https://toolstrategyhub.com/guides/market-research-tools',
     }
@@ -119,8 +119,8 @@ export default function MarketResearchHub() {
                     </p>
                     
                     <div style={{ padding: '2rem', backgroundColor: 'var(--bg-tertiary)', borderRadius: 'var(--radius-md)', margin: '2rem 0' }}>
-                        <h4 style={{ color: 'var(--text-primary)', marginBottom: '1rem' }}>Case Study: The Under-Segmented Market</h4>
-                        <p>An e-commerce brand used our gap analyzer to discover that while there were many competitors in the 'vegan skincare' space, none offered a specialized line for 'at-home athletes.' They launched into this underserved gap and reached $1M ARR in 8 months.</p>
+                        <h4 style={{ color: 'var(--text-primary)', marginBottom: '1rem' }}>Illustrative Example: Finding an Underserved Segment</h4>
+                        <p>As a hypothetical workflow example: suppose an e-commerce skincare team maps 10 incumbents with the Competitor Gap Analyzer, sees every product positioned broadly, and targets an unserved vertical (e.g., outdoor endurance athletes) with lower paid-acquisition saturation before committing full inventory spend.</p>
                     </div>
                 </section>
 
@@ -206,12 +206,14 @@ export default function MarketResearchHub() {
                 </section>
 
                 <section id="related-guides" style={{ marginBottom: '4rem' }}>
-                    <h2 style={{ fontSize: '2.5rem', color: 'var(--text-primary)', marginBottom: '1.5rem' }}>Related Strategic Guides</h2>
+                    <h2 style={{ fontSize: '2.5rem', color: 'var(--text-primary)', marginBottom: '1.5rem' }}>Related Research &amp; Market Sizing Guides</h2>
                     <ul style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '1rem', listStyle: 'none', padding: 0 }}>
+                        <li><Link href="/guides/best-tools-for-research" style={{ color: 'var(--accent-primary)' }}>&bull; Best Research Analysis Tools (Ranked)</Link></li>
+                        <li><Link href="/compare/market-sizing-top-down-vs-bottom-up" style={{ color: 'var(--accent-primary)' }}>&bull; Top-Down vs Bottom-Up Market Sizing</Link></li>
+                        <li><Link href="/compare/bottom-up-market-sizing-example" style={{ color: 'var(--accent-primary)' }}>&bull; Bottom-Up Market Sizing SaaS Example</Link></li>
+                        <li><Link href="/research-tools" style={{ color: 'var(--accent-primary)' }}>&bull; Interactive Research Tools Hub</Link></li>
                         <li><Link href="/guides/product-strategy-tools" style={{ color: 'var(--accent-primary)' }}>&bull; Product Management Hub</Link></li>
                         <li><Link href="/guides/best-startup-tools" style={{ color: 'var(--accent-primary)' }}>&bull; Startup Tools Hub</Link></li>
-                        <li><Link href="/guides/business-planning-tools" style={{ color: 'var(--accent-primary)' }}>&bull; Business Planning Hub</Link></li>
-                        <li><Link href="/guides/marketing-metrics-calculators" style={{ color: 'var(--accent-primary)' }}>&bull; Marketing Metrics Hub</Link></li>
                     </ul>
                 </section>
 

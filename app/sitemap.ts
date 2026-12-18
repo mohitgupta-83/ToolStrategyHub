@@ -1,6 +1,7 @@
 import { MetadataRoute } from 'next';
 import { getSubstantiveArticles } from '@/lib/contentRegistry';
 import { toolsRegistry } from '@/lib/toolsRegistry';
+import { getAlternativesSlugs } from '@/lib/articleEngine';
 import { getAllAiArticleSlugs, getAllAiCompareSlugs, getAllAiResourceSlugs } from '@/lib/aiSeoRegistry';
 
 const BASE_URL = 'https://toolstrategyhub.com';
@@ -149,6 +150,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
             lastModified: GUIDE_LAST_MODIFIED,
             changeFrequency: 'weekly' as const,
             priority: 0.7,
+        })),
+        ...getAlternativesSlugs().map(slug => ({
+            url: `${BASE_URL}/guides/${slug}`,
+            lastModified: CORE_LAST_MODIFIED,
+            changeFrequency: 'weekly' as const,
+            priority: 0.8,
         })),
         ...STATIC_GUIDES.map(slug => ({
             url: `${BASE_URL}/guides/${slug}`,

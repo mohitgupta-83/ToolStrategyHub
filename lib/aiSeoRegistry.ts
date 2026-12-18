@@ -788,32 +788,34 @@ export const aiSeoPages: Record<string, AiSeoPage> = {
   'building-ai-agents-on-a-budget': {
     slug: 'building-ai-agents-on-a-budget',
     type: 'guide',
-    title: 'Building AI Agents on a Budget: Low-Cost Production Architectures',
-    h1: 'Building AI Agents on a Budget: Low-Cost Architectural Guide',
-    metaDescription: 'Learn how to build production-ready AI agents on a budget. Explore open-source frameworks, cheap APIs, and caching to save 80% on costs.',
-    pill: 'AI Agent Costs',
-    intro: 'You do not need massive funding to deploy capable AI agents. By choosing the right frameworks, optimizing model routes, and restricting loops, you can build production agents for a fraction of the standard cost. Let\'s review low-budget agent designs.',
+    title: 'Cheapest LLM APIs for AI Agents (Dec 2026): Budget Agent Architectures',
+    h1: 'Cheapest LLM APIs for AI Agents: Low-Cost Production Architectures (2026)',
+    metaDescription: 'Build production AI agents for up to 80% less using tiered routing (GPT-6 Luna, DeepSeek V4.1 Flash, Haiku 5.5), prompt caching, and loop guardrails.',
+    pill: 'AI Agent Costs · Dec 2026',
+    lastVerified: '2026-12-18',
+    intro: 'Autonomous AI agents multiply token consumption across 5–20 loop iterations per user task. Selecting the cheapest LLM API for routine routing steps, leveraging 90%+ prompt caching on long system instructions, and enforcing iteration guardrails cuts agent operating bills dramatically without sacrificing reliability.',
     sections: [
       {
-        heading: '1. Choose a Lightweight Agent Framework',
-        body: 'Heavy frameworks add layers of abstraction that can result in duplicate prompts and token overhead. Use lightweight, native architectures (like direct API tool calling or simple state machines built with LangGraph) to minimize framework-induced token costs.'
+        heading: '1. Choose a Lightweight Agent State Machine',
+        body: 'Heavy abstractions often re-send huge conversation histories and duplicate tool schemas on every turn. Using direct tool calling or thin state machines (like LangGraph or custom loops) keeps token growth bounded—and maximizes cache-hit prefixes.'
       },
       {
-        heading: '2. Leverage Budget Models (DeepSeek V3, Llama 3 8B)',
-        body: 'Do not use Claude 3.5 Sonnet for routine agent loops. Route planning and minor tool-calling steps to GPT-4o-mini or DeepSeek V3. Only escalate to Sonnet when the agent encounters complex logical blocks or code generation tasks.'
+        heading: '2. Tiered Routing: Cheapest LLM APIs for Agent Steps (December 2026)',
+        body: 'Reserve flagship models (`Claude Fable 5.2` at `$8/$40`, `GPT-6.2 Astra` at `$10/$50`) strictly for final synthesis or hard multi-file architecture decisions. Route planning, classification, and tool parsing to budget tiers synced with our [Cheapest LLM APIs Guide](/guides/cheapest-llm-api):\n\n| Agent Step Tier | Model | Input / 1M | Output / 1M | Cached Input | Best Agent Role |\n| --- | --- | --- | --- | --- | --- |\n| **Ultra-Cheap Router** | **Meta Llama 4 Scout** (Serverless) | ~$0.08 | ~$0.24 | ~$0.04 | Intent classification & triage |\n| **Budget Worker** | **GPT-6 Luna / Claude Haiku 5.5** | $0.10 | $0.50 | $0.01–$0.05 | Structured tool calls & extraction |\n| **Off-Peak Batch Agent** | **DeepSeek V4.1 Flash** (`Off-Peak`) | $0.15 | $0.60 | $0.003 | Multi-step research & RAG loops |\n| **Multimodal Agent** | **Gemini 3.8 Flash** | $0.75 | $3.75 | $0.075 | Vision/UI inspection loops |\n| **Reasoning Escalation** | **Claude Sonnet 5.5 / DeepSeek V4 Pro** | $0.66–$2.00 | $1.98–$10.00 | $0.022–$0.10 | Complex code synthesis |\n\n*Historical Baseline:* Earlier architectures routed simple steps to `GPT-4o-mini` / `DeepSeek V3` / `Llama 3 8B` while reserving `Claude 3.5 Sonnet` for escalation.'
       },
       {
-        heading: '3. Implementing Hard Constraints and Guardrails',
-        body: 'An agent stuck in an infinite tool-calling loop can exhaust your API budget in minutes. Implement strict runtime guards: max loop limits (e.g., exit after 4 cycles), maximum execution time (e.g., kill after 30 seconds), and automatic budget alerts.'
+        heading: '3. Hard Iteration Guardrails & Cost Modeling',
+        body: 'An agent caught in a malformed tool-call loop can drain budgets rapidly. Enforce `max_steps` (e.g., cap at 5–8 turns), per-task wall-clock timeouts, and prompt caching on static tool schemas. Forecast total run spend before shipping with our [AI Agent Cost Calculator](/ai-tools/ai-agent-cost-calculator).'
       }
     ],
     faqs: [
-      { q: 'Can I build a useful agent with cheap models?', a: 'Yes. GPT-4o-mini and Llama 3 8B support native function calling, making them capable of handling structured workflows, email routing, and data entry on a tiny budget.' },
-      { q: 'What is loop execution protection?', a: 'A middleware safety check that counts an agent\'s iterations. If the agent exceeds a predefined limit (e.g. 5 steps) without resolving the goal, it forces an exit to prevent runaway costs.' }
+      { q: 'What is the cheapest LLM API for high-volume AI agents?', a: 'Serverless Meta Llama 4 Scout (~$0.08/$0.24 per 1M), GPT-6 Luna ($0.10/$0.50), Claude Haiku 5.5 ($0.10/$0.50), and off-peak DeepSeek V4.1 Flash ($0.15/$0.60 with $0.003 cache reads) offer the lowest cost per agent loop.' },
+      { q: 'How much does prompt caching save on multi-turn agents?', a: 'Because multi-turn agents resend the same system prompt and tool definitions on every step, 90%–98% cache discounts (such as $0.01/1M on Haiku 5.5 or $0.003/1M off-peak on DeepSeek V4.1 Flash) commonly cut input spend by 70%+.' },
+      { q: 'What is loop execution protection?', a: 'A runtime guard counting tool-calling iterations per task so runaway retries exit cleanly before exhausting daily spend caps.' }
     ],
     targetToolSlug: 'ai-agent-cost-calculator',
     targetToolName: 'AI Agent Cost Calculator',
-    relatedSlugs: ['how-much-does-an-ai-agent-cost', 'estimating-agent-operating-costs', 'agent-cost-benchmarks']
+    relatedSlugs: ['cheapest-llm-api', 'free-llm-apis-for-ai-agents', 'how-much-does-an-ai-agent-cost', 'estimating-agent-operating-costs']
   },
   'ai-agent-infrastructure-costs': {
     slug: 'ai-agent-infrastructure-costs',
@@ -1927,28 +1929,30 @@ export const aiSeoPages: Record<string, AiSeoPage> = {
   'ai-model-comparison': {
     slug: 'ai-model-comparison',
     type: 'guide',
-    title: 'AI Model Comparison Guide: GPT-4, Claude, Gemini, & Llama',
-    h1: 'AI Model Comparison: Capabilities and Pricing Grid',
-    metaDescription: 'Compare major language models across reasoning, coding, context windows, prompt caching, and token costs.',
-    pill: 'AI Goldmine',
-    intro: 'Selecting the right model requires balancing capabilities, context windows, and operational costs. This guide compares GPT, Claude, Gemini, and Llama models across these criteria.',
+    title: 'AI Model Comparison (Dec 2026): GPT-6, Claude 5.5, Gemini 4 & DeepSeek V4',
+    h1: 'AI Model Comparison (December 2026): Specs, Context Windows & Verified Pricing',
+    metaDescription: 'Side-by-side comparison of GPT-6.2 Astra/Sol, Claude Fable 5.2/Sonnet 5.5, Gemini 4 Carbon/3.8 Flash, DeepSeek V4, and Llama 4 Scout across context, caching, and token cost.',
+    pill: 'Model Specs · Dec 2026',
+    lastVerified: '2026-12-18',
+    intro: 'Choosing an LLM in December 2026 comes down to matching reasoning depth, output-to-input cost ratios, and prompt caching rules to each workload. Below is the verified comparison across current frontier, mid-tier, and open-weights models—followed by historical generations for legacy migrations.',
     sections: [
       {
-        heading: '1. Comparative Specifications Grid',
-        body: 'Claude 3.5 Sonnet excels in coding. GPT-4o offers strong general reasoning. Gemini 1.5 Pro features a 2M token context. Llama 3.3 70B represents a capable open-weights option.'
+        heading: '1. December 2026 Frontier & Mid-Tier Model Comparison Table',
+        body: 'All input, output, and cached-read prices per 1M tokens and context windows are synced with our [Cheapest LLM APIs Guide](/guides/cheapest-llm-api) and interactive [AI Model Explorer](/ai-tools/ai-model-explorer):\n\n| Model | Best Use Case | Context Window | Input / 1M | Output / 1M | Cached Input | Official Docs |\n| --- | --- | --- | --- | --- | --- | --- |\n| **OpenAI GPT-6.2 Astra** | Autonomous multi-step agents & hard reasoning | 1,050,000 | $10.00 | $50.00 | $5.00 | [OpenAI Pricing](https://openai.com/api/pricing/) |\n| **Anthropic Claude Fable 5.2** | Deep extended thinking & architecture audits | 1,000,000 | $8.00 | $40.00 | $0.20 | [Claude Pricing](https://www.anthropic.com/pricing) |\n| **Google Gemini 4 Carbon** | Cross-modal enterprise & long-context apps | 1,048,576 | $4.00 | $20.00 | $0.20 | [Gemini Pricing](https://ai.google.dev/gemini-api/docs/pricing) |\n| **Anthropic Claude Sonnet 5.5** | Production coding & reliable tool calling | 1,000,000 | $2.00 | $10.00 | $0.10 | [Claude Pricing](https://www.anthropic.com/pricing) |\n| **OpenAI GPT-6.2 Sol** | Balanced reasoning & async batch workflows | 1,050,000 | $2.00 | $10.00 | $1.00 | [OpenAI Pricing](https://openai.com/api/pricing/) |\n| **DeepSeek V4 Pro** (`Off-Peak`) | Low-cost reasoning & code synthesis | 1,000,000 | $0.66 | $1.98 | $0.022 | [DeepSeek Docs](https://api-docs.deepseek.com/quick_start/pricing) |\n| **Google Gemini 3.8 Flash** | High-throughput multimodal & free AI Studio tier | 1,048,576 | $0.75 | $3.75 | $0.075 | [Gemini Pricing](https://ai.google.dev/gemini-api/docs/pricing) |\n| **DeepSeek V4.1 Flash** (`Off-Peak`) | High-volume classification & budget agent loops | 1,000,000 | $0.15 | $0.60 | $0.003 | [DeepSeek Docs](https://api-docs.deepseek.com/quick_start/pricing) |\n| **OpenAI GPT-6 Luna / Claude Haiku 5.5** | Ultra-low-cost routing & fast extraction | 1M – 1.05M | $0.10 | $0.50 | $0.01–$0.05 | [OpenAI](https://openai.com/api/pricing/) · [Claude](https://www.anthropic.com/pricing) |\n| **Meta Llama 4 Scout** (Serverless) | Maximum open-weights context & low cost | 10,000,000 | ~$0.08 | ~$0.24 | ~$0.04 | [Llama Docs](https://llama.meta.com/) |'
       },
       {
-        heading: '2. Selecting the Best Cost Profile',
-        body: 'Use our calculators to project token costs. Evaluate whether flagship models are necessary, or if budget models can handle your workflows.'
+        heading: '2. How to Pick the Right Model Tier',
+        body: '- **Use budget tiers (`GPT-6 Luna`, `Claude Haiku 5.5`, `DeepSeek V4.1 Flash`, `Gemini 3.8 Flash`)** for routing, extraction, classification, and high-volume agent steps—cutting token bills by 10x–40x.\n- **Use mid/flagship tiers (`Claude Sonnet 5.5`, `DeepSeek V4 Pro`, `GPT-6.2 Sol`)** for multi-file code edits, SQL synthesis, and nuanced synthesis where cache hits (`$0.022–$0.10/1M`) dramatically reduce repeated context cost.\n- **Model your exact monthly spend** with the [LLM Cost Calculator](/ai-tools/llm-cost-calculator), or test zero-cost endpoints in our [Free LLM APIs Directory](/guides/best-free-llm-apis).\n\n*Historical Baseline Note:* Earlier generation benchmarks (`Claude 3.5 Sonnet`, `GPT-4o`, `Gemini 1.5 Pro`, and `Llama 3.3 70B`) remain relevant when comparing legacy fine-tunes, though newer 1M–10M context generations generally deliver higher accuracy at lower token rates.'
       }
     ],
     faqs: [
-      { q: 'Which model should I use for a new application?', a: 'Start with a budget model (like GPT-4o-mini or Gemini Flash) for prototyping. Escalate to Claude or GPT-4o for tasks requiring advanced reasoning.' },
-      { q: 'Can I run these models locally?', a: 'Llama and Mistral models are open-weights, allowing you to run them locally on your own hardware using Ollama.' }
+      { q: 'Which AI model should I choose for coding in 2026?', a: 'Claude Sonnet 5.5 ($2/$10 per 1M) and DeepSeek V4 Pro ($0.66/$1.98 off-peak) lead coding cost-efficiency, while Claude Fable 5.2 and GPT-6.2 Astra handle heavy autonomous multi-file planning.' },
+      { q: 'Which models have the largest verified context windows?', a: 'Meta Llama 4 Scout supports up to 10M tokens, GPT-6 models support 1.05M tokens, Gemini 4 / 3.8 Flash support 1,048,576 tokens, and Claude 5.5 & DeepSeek V4 support 1M tokens.' },
+      { q: 'How can I test these models before paying?', a: 'Use Google AI Studio, Groq Cloud, Cloudflare Workers AI, or OpenRouter free tiers listed in our verified Free LLM APIs Directory.' }
     ],
-    targetToolSlug: 'llm-cost-calculator',
-    targetToolName: 'LLM Cost Calculator',
-    relatedSlugs: ['llm-pricing-database', 'token-pricing-reference', 'best-open-source-llms']
+    targetToolSlug: 'ai-model-explorer',
+    targetToolName: 'AI Model Explorer',
+    relatedSlugs: ['cheapest-llm-api', 'best-free-llm-apis', 'free-llm-api-rate-limits', 'best-open-source-llms']
   },
   'llm-benchmark-guide': {
     slug: 'llm-benchmark-guide',
@@ -2225,63 +2229,66 @@ export const aiSeoPages: Record<string, AiSeoPage> = {
   'free-llm-api-rate-limits': {
     slug: 'free-llm-api-rate-limits',
     type: 'guide',
-    title: 'Free LLM API Rate Limits Explained: RPM, TPM & Daily Quotas (2026)',
-    h1: 'Free LLM API Rate Limits Explained: How to Avoid HTTP 429 Errors',
-    metaDescription: 'Understand LLM API rate limits. Learn the math behind RPM, TPM, RPD, and leaky bucket algorithms to build resilient production applications in 2026.',
-    pill: 'Rate Limits',
-    intro: 'The most common obstacle when developing against free LLM APIs is the dreaded HTTP 429 Too Many Requests response. Understanding how inference providers measure rate limits—and how to architect queueing and retry strategies—is critical for smooth development.',
+    title: 'Free LLM API Rate Limits Compared (Dec 2026): RPM, TPM & RPD Quotas',
+    h1: 'Free LLM API Rate Limits Compared: Exact RPM, TPM & Daily Quotas',
+    metaDescription: 'Compare verified December 2026 free LLM API rate limits across Google AI Studio, Groq Cloud, OpenRouter, Cloudflare Workers AI, and Cerebras—plus retry patterns for HTTP 429 errors.',
+    pill: 'Rate Limits · Dec 2026',
+    lastVerified: '2026-12-18',
+    intro: 'Daily request caps and token-per-minute ceilings vary widely across free LLM endpoints. Comparing verified RPM, TPM, RPD, and context limits side by side helps you pick providers that won\'t stall your app with HTTP 429 errors.',
     sections: [
       {
-        heading: '1. The Three Primary Dimensions of Rate Limits',
-        body: 'Providers govern server load using three distinct mathematical bounds:\n\n1. **Requests Per Minute (RPM)**: The maximum number of HTTP calls permitted in a rolling 60-second window. Common free limits range from 15 to 30 RPM.\n2. **Tokens Per Minute (TPM)**: The cumulative sum of input prompt tokens and output completion tokens processed within 60 seconds. A single large prompt can trigger a TPM violation even if your RPM count is only 1.\n3. **Requests Per Day (RPD)**: The absolute quota of API calls allowed per 24-hour cycle. Resets usually occur at 00:00 UTC.'
+        heading: '1. The Four Primary Rate-Limit Bounds',
+        body: 'Inference providers enforce server capacity across four independent thresholds:\n\n1. **Requests Per Minute (RPM)**: Maximum HTTP calls allowed per 60-second window (typically 5–30 RPM on free tiers).\n2. **Tokens Per Minute (TPM)**: Combined input + output tokens processed per minute. Large prompts frequently hit TPM caps (such as Groq\'s 8,000 TPM chat limit) well before hitting RPM limits.\n3. **Requests Per Day (RPD) / Daily Compute**: Hard 24-hour cap (e.g., OpenRouter\'s 50 RPD at $0 spend vs. Google AI Studio\'s ~1,500 RPD on Flash, or Cloudflare\'s 10,000 Neurons/day).\n4. **Context Window Caps**: Some free endpoints restrict maximum context size compared to paid tiers (e.g., Cerebras free tier caps at 8,192 tokens).'
       },
       {
-        heading: '2. Provider Rate Limits Breakdown',
-        body: '| Provider | RPM | TPM | RPD | Concurrency Limit |\n| --- | --- | --- | --- | --- |\n| Google AI Studio | 15 RPM | 1,000,000 TPM | 1,500 RPD | 2 concurrent |\n| Groq Cloud (70B) | 30 RPM | 6,000 TPM | 14,400 RPD | 3 concurrent |\n| Groq Cloud (8B) | 30 RPM | 30,000 TPM | 14,400 RPD | 5 concurrent |\n| OpenRouter Free | 20 RPM | Model Specific | 200 RPD | 1 concurrent |\n| GitHub Models | 15 RPM | 150,000 TPM | 150 RPD | 1 concurrent |\n| Mistral (Experiment) | 60 RPM | 500,000 TPM | Fair Use | 2 concurrent |'
+        heading: '2. Verified Provider Rate Limits Table (December 2026)',
+        body: 'Cross-verified against our [Free LLM APIs Directory](/guides/best-free-llm-apis) and official provider rate-limit documentation:\n\n| Provider | RPM | RPD / Daily Quota | TPM / Compute Cap | Context Cap | Official Docs |\n| --- | --- | --- | --- | --- | --- |\n| **Google AI Studio** | 5–15 RPM (Flash) / 2 RPM (Pro) | ~1,500 RPD (Flash) | 32K+ TPM (Pro) / Flash tiers | 1,048,576 | [Google Rate Limits](https://ai.google.dev/gemini-api/docs/rate-limits) |\n| **Groq Cloud** | 30 RPM (20 Audio) | 1,000 RPD (Chat) / 14,400 RPD (Guards) | 8,000 TPM / 200,000 TPD | 128K (TPM capped) | [Groq Rate Limits](https://console.groq.com/docs/rate-limits) |\n| **OpenRouter (`:free`)** | 20 RPM | 50 RPD (`$0` spent) → 1,000 RPD (`$10+` credit) | Model dependent | 128K – 1M | [OpenRouter Docs](https://openrouter.ai/docs) |\n| **Cloudflare Workers AI** | Model dependent | 10,000 Neurons/day (~150–400 reqs) | Hard shutoff at 10K Neurons | 128,000 | [Cloudflare Limits](https://developers.cloudflare.com/workers-ai/platform/limits/) |\n| **Mistral La Plateforme** | Free prototyping caps | Experiment mode tier | Strict dev quota | 128,000+ | [Mistral Docs](https://docs.mistral.ai/) |\n\n*Note:* GitHub retired its standalone GitHub Models API/playground in favor of Azure AI Foundry, and Hugging Face moved most serverless LLM inference behind paid credits or PRO subscriptions.'
       },
       {
-        heading: '3. Architectural Strategies to Never Hit 429 Errors',
-        body: 'Implement these three engineering patterns in your code:\n\n- **Exponential Backoff with Jitter**: When a 429 occurs, parse the `Retry-After` header. If absent, wait `2^attempt + random(0, 1)` seconds before re-attempting.\n- **Client-Side Token Bucket**: Use an in-memory or Redis-backed token bucket algorithm to throttle outgoing calls before they hit the provider\'s network boundary.\n- **Multi-Provider Fallback Routing**: Chain Groq -> Google AI Studio -> OpenRouter. If Groq returns a rate limit, the request automatically reroutes to Google.'
+        heading: '3. Engineering Patterns to Avoid HTTP 429 Failures',
+        body: '- **Exponential Backoff with Jitter**: Inspect the `Retry-After` header on HTTP `429` responses; wait `2^attempt + random(0, 1)` seconds when omitted.\n- **Prompt Compression & Caching**: Keep system prompts compact so repeated calls stay below TPM ceilings like Groq\'s 8,000 TPM free limit.\n- **Multi-Provider Fallback Chain**: Route latency-sensitive small prompts to Groq Cloud, fail over long-context/multimodal calls to Google AI Studio, and keep OpenRouter (`:free`) as a secondary router.'
       }
     ],
     faqs: [
-      { q: 'When do daily rate limit quotas reset?', a: 'Google AI Studio and Groq reset their daily request count at 00:00 UTC (Universal Coordinated Time).' },
-      { q: 'Does prompt caching count toward TPM rate limits?', a: 'On providers that support context caching (like Google), cache-hit tokens typically do not count against standard TPM thresholds.' }
+      { q: 'Why does OpenRouter limit free accounts to 50 requests per day?', a: 'Per OpenRouter documentation, $0-credit accounts receive 20 RPM and 50 RPD on :free endpoints. Adding at least $10 in lifetime credits permanently increases the :free daily limit to 1,000 RPD.' },
+      { q: 'Why does Groq list both 1,000 RPD and 14,400 RPD?', a: 'Groq allocates 1,000 RPD (with 8,000 TPM and 200,000 TPD) to standard chat models on the free plan, while lightweight guard/classifier models allow up to 14,400 RPD.' },
+      { q: 'When do daily quotas reset?', a: 'Cloudflare Workers AI resets daily at 00:00 UTC; most free providers reset rolling or daily UTC/Pacific windows once per 24 hours.' }
     ],
     targetToolSlug: 'ai-model-explorer',
     targetToolName: 'AI Model Explorer',
-    relatedSlugs: ['free-llm-api-usage-limits-comparison', 'free-llm-api-providers-compared', 'how-to-test-llm-api-free']
+    relatedSlugs: ['best-free-llm-apis', 'free-llm-api-usage-limits-comparison', 'free-llm-api-providers-compared']
   },
 
   'free-llm-apis-for-ai-agents': {
     slug: 'free-llm-apis-for-ai-agents',
     type: 'guide',
-    title: 'Free LLM APIs for Building Autonomous AI Agents (2026)',
+    title: 'Free LLM APIs for Building Autonomous AI Agents (Dec 2026)',
     h1: 'Free LLM APIs for AI Agents: Tool Calling, Fast Loops & Multi-Agent Frameworks',
-    metaDescription: 'Build autonomous AI agents at zero cost. Discover the best free LLM APIs for CrewAI, LangGraph, and AutoGen with tool calling and low latency.',
-    pill: 'AI Agents',
-    intro: 'Autonomous AI agents execute iterative loops: decomposing tasks, inspecting tool outputs, querying databases, and synthesizing results. Running these loops on paid frontier models can cost $5 to $20 per task execution. Here is how to build high-performance agentic systems using completely free LLM APIs.',
+    metaDescription: 'Build and test autonomous AI agents at zero cost using Groq Cloud (1,000 RPD), Google AI Studio (~1,500 RPD), Cloudflare Workers AI, and OpenRouter free tiers.',
+    pill: 'AI Agents · Dec 2026',
+    lastVerified: '2026-12-18',
+    intro: 'Autonomous AI agents execute iterative loops: decomposing tasks, inspecting tool outputs, querying databases, and synthesizing results. Prototyping these loops on zero-cost developer endpoints lets you iterate without surprise API invoices—provided you respect RPM and TPM limits.',
     sections: [
       {
-        heading: '1. Why Latency & Tool Calling Make or Break AI Agents',
-        body: 'In an autonomous workflow where an agent executes 8 to 15 internal reasoning steps before responding to the user, model speed dictates user experience. A model generating 40 tokens/sec causes 30+ seconds of agonizing wait time. By routing agent loops through Groq (250+ tokens/sec) or Gemini 2.0 Flash, internal tool calls resolve in milliseconds, enabling fluid real-time multi-agent collaboration.'
+        heading: '1. Why Latency & TPM Limits Make or Break Free Agent Loops',
+        body: 'In an autonomous workflow executing 6 to 12 internal steps before replying, throughput and per-minute token bounds dictate stability. Routing fast tool calls through Groq Cloud (30 RPM / 8,000 free chat TPM) or multimodal steps through Google AI Studio (Gemini 3.8 Flash, ~1,500 RPD) lets you test multi-step workflows without paying up front.'
       },
       {
-        heading: '2. Top Free Models for Agentic Workflows',
-        body: '- **Llama 3.3 70B (via Groq)**: Exceptional function-calling accuracy, strict adherence to system prompts, and near-zero latency.\n- **Gemini 2.0 Flash (via Google AI Studio)**: Native tool calling with multimodal grounding (can analyze screenshots and documents as part of the agent loop).\n- **DeepSeek R1 Distill 70B**: Outstanding for planning phases where the agent must deliberate and verify logic before triggering external API tools.'
+        heading: '2. Verified Free Endpoints for Agent Prototyping (December 2026)',
+        body: '- **Llama 4 Scout / Maverick (via Groq Cloud Free)**: High-speed OpenAI-compatible tool calling (`1,000 RPD` chat limit, `8,000 TPM`, zero prompt training).\n- **Gemini 3.8 Flash (via Google AI Studio Free)**: Native function calling with `1,048,576`-token context and multimodal document/image parsing (`~1,500 RPD`, note free-tier prompt logging terms).\n- **OpenRouter `:free` Models**: Single OpenAI-compatible router (`20 RPM`, `50 RPD` at `$0` credit or `1,000 RPD` after `$10+` lifetime spend) for routing across open-weights reasoning models.\n\n*Historical Baseline:* Earlier 2025/2026 prototypes relied on `Llama 3.3 70B`, `Gemini 2.0 Flash`, and `DeepSeek R1 Distill 70B`, which remain available on serverless hosts alongside newer 2026 weights.'
       },
       {
-        heading: '3. Connecting CrewAI to a Free Groq Endpoint',
-        body: 'Configure popular multi-agent frameworks using standard environment variables:\n\n```python\nimport os\nfrom crewai import Agent, Task, Crew\nfrom langchain_openai import ChatOpenAI\n\nllm = ChatOpenAI(\n    model="groq/llama-3.3-70b-versatile",\n    base_url="https://api.groq.com/openai/v1",\n    api_key=os.environ.get("GROQ_API_KEY")\n)\n\nresearcher = Agent(\n    role="Tech Market Analyst",\n    goal="Extract key market competitors and pricing strategies",\n    backstory="You are an expert competitive intelligence agent.",\n    llm=llm,\n    verbose=True\n)\n\ntask = Task(\n    description="Analyze the top 3 open-weights AI model hosters in 2026.",\n    expected_output="A bulleted summary of 3 hosting providers.",\n    agent=researcher\n)\n\ncrew = Crew(agents=[researcher], tasks=[task])\nresult = crew.kickoff()\nprint(result)\n```'
+        heading: '3. Connecting an Agent Framework to Groq Cloud',
+        body: 'Configure OpenAI-compatible frameworks cleanly via base URL and environment variables:\n\n```python\nimport os\nfrom crewai import Agent, Task, Crew\nfrom langchain_openai import ChatOpenAI\n\nllm = ChatOpenAI(\n    model="groq/llama-4-scout-17b-16e-instruct",\n    base_url="https://api.groq.com/openai/v1",\n    api_key=os.environ.get("GROQ_API_KEY")\n)\n\nresearcher = Agent(\n    role="Tech Market Analyst",\n    goal="Extract key market competitors and pricing strategies",\n    backstory="You are an expert competitive intelligence agent.",\n    llm=llm,\n    verbose=True\n)\n\ntask = Task(\n    description="Compare top free LLM API rate limits for prototyping.",\n    expected_output="A concise structured table.",\n    agent=researcher\n)\n\ncrew = Crew(agents=[researcher], tasks=[task])\nresult = crew.kickoff()\nprint(result)\n```'
       }
     ],
     faqs: [
-      { q: 'Can free models execute JSON function calls reliably?', a: 'Yes. Llama 3.3 70B and Gemini 2.0 Flash achieve over 90% accuracy on standard Berkeley Function Calling Leaderboard benchmarks.' },
-      { q: 'What happens if my agent loop exhausts free rate limits?', a: 'Implement request queueing with delays between agent steps, or set up a multi-provider router to distribute tool calls across Google and Groq.' }
+      { q: 'Can free models execute JSON function calls reliably?', a: 'Yes. Frontier small and open-weights models like Gemini 3.8 Flash and Llama 4 Scout support native structured tool/function calling, though you should keep tool schemas compact on Groq due to its 8,000 TPM free limit.' },
+      { q: 'What happens when free agent loops hit rate limits?', a: 'Check our Free LLM API Rate Limits Compared guide and add exponential backoff or failover routing from Groq to Google AI Studio or paid budget tiers like GPT-6 Luna ($0.10/1M).' }
     ],
     targetToolSlug: 'ai-agent-cost-calculator',
     targetToolName: 'AI Agent Cost Calculator',
-    relatedSlugs: ['free-llm-apis-python', 'free-llm-api-no-credit-card', 'openai-compatible-free-llm-apis']
+    relatedSlugs: ['free-llm-api-rate-limits', 'building-ai-agents-on-a-budget', 'best-free-llm-apis']
   },
 
   'free-llm-apis-local-projects': {

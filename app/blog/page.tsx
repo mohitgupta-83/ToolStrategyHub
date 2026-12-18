@@ -40,6 +40,12 @@ const CURATED_BUSINESS_GUIDES = [
     { slug: 'business-valuation-multiples', title: 'Business Valuation Multiples Explained', category: 'Valuation' },
     { slug: 'tools-every-startup-founder-needs', title: 'Tools Every Startup Founder Needs', category: 'Toolkits' },
     { slug: 'tools-for-founders', title: 'Essential Tools for Founders', category: 'Toolkits' },
+    { slug: 'best-tools-for-money-pricing', title: 'Best Money & Pricing Calculators (Ranked)', category: 'Category Roundup' },
+    { slug: 'best-tools-for-research', title: 'Best Research & Market Analysis Tools (Ranked)', category: 'Category Roundup' },
+    { slug: 'best-tools-for-idea-validation', title: 'Best Idea Validation Tools (Ranked)', category: 'Category Roundup' },
+    { slug: 'best-tools-for-strategy', title: 'Best Business Strategy Tools (Ranked)', category: 'Category Roundup' },
+    { slug: 'best-tools-for-operations', title: 'Best Operations & Productivity Tools (Ranked)', category: 'Category Roundup' },
+    { slug: 'best-tools-for-creators', title: 'Best Creator Growth & Monetization Tools (Ranked)', category: 'Category Roundup' },
 ];
 
 const jsonLd = {

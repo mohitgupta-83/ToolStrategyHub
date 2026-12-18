@@ -475,50 +475,59 @@ function buildContent(
         };
 
         // ── 9. ALTERNATIVES ─────────────────────────────────────────────
-        case 'alternatives': return {
-            title: `Best ${cat} Tools Available Online — 2026 Ranked List`,
-            h1: `The 8 Best ${cat} Tools Online in 2026 — Ranked and Compared`,
-            metaDescription: `A comprehensive ranked comparison of the best ${cat.toLowerCase()} tools available online. Each tool evaluated on accuracy, speed, privacy, and use-case fit.`,
-            primaryKeyword: `best tools for ${cat.toLowerCase()}`,
-            longTailKeywords: [
-                `${cat.toLowerCase()} tools comparison`,
-                `best ${cat.toLowerCase()} calculators`,
-                `${cat.toLowerCase()} software free`,
-                `top ${cat.toLowerCase()} tools for founders`,
-                `${cat.toLowerCase()} tools alternatives`,
-            ],
-            searchIntent: 'transactional',
-            competitionLevel: 'MEDIUM',
-            toc: ['Evaluation Criteria', `#1: ${name}`, 'Other Top Tools in This Category', 'Tool Comparison Matrix', 'How to Choose the Right Tool', 'FAQs'],
-            intro: `The ${cat.toLowerCase()} space has dozens of tools claiming to solve your decision-making problems. Most are either oversimplified (producing unreliable outputs) or over-engineered (requiring expensive SaaS subscriptions and weeks of onboarding). This guide evaluates the best options using four objective criteria: accuracy, execution speed, data privacy, and use-case fit.`,
-            sections: [
-                {
-                    heading: 'How We Evaluated These Tools',
-                    body: `Each tool was assessed on:\n\n1. **Mathematical accuracy**: Does the tool use validated financial or operational formulas?\n2. **Execution speed**: Time from opening the tool to receiving an actionable output.\n3. **Data privacy**: Where does your input data go? Is it stored or transmitted?\n4. **Specificity**: Is the tool designed for ${cat.toLowerCase()} specifically, or is it a generic calculator adapted to one use case?\n\nThe best tools combine high accuracy, instant results, full privacy, and deep specialization for your operator type.`,
-                },
-                {
-                    heading: `#1 Recommended: ${name}`,
-                    body: `The [${name}](/tools/${slug}) earns our top recommendation for ${cat.toLowerCase()} specifically because ${desc.toLowerCase()} It runs entirely in your browser (full privacy), requires zero account creation, and produces output in seconds.\n\n**Best for**: ${cat.toLowerCase()} operators who need immediate, bias-free calculation without spreadsheet overhead.\n\n**Key differentiator**: The ${name} enforces structured input entry, which acts as an automatic guardrail against the most common cognitive biases in ${cat.toLowerCase()} planning.\n\nAccess it directly from our [${cat} Hub](/${hubSlug}).`,
-                },
-                {
-                    heading: 'Other High-Quality Tools in This Category',
-                    body: `Beyond the ${name}, these tools from the ToolStrategyHub ecosystem address adjacent ${cat.toLowerCase()} needs:\n\n${relatedSlugs.map((s) => {
-                        const t = toolsRegistry.find(x => x.slug === s);
-                        return t ? `- **[${t.name}](/tools/${s})**: ${t.description}` : '';
-                    }).filter(Boolean).join('\n\n')}\n\nEach of these tools has been engineered with the same mathematical rigor as the ${name}. Using them in combination creates a complete ${cat.toLowerCase()} decision-making ecosystem.`,
-                },
-                {
-                    heading: 'Full Category Tool Ecosystem',
-                    body: `For a complete directory of ${cat.toLowerCase()} tools, visit our dedicated [${cat} Hub](/${hubSlug}). It contains every calculator, matrix, and validator relevant to your specific operational category, organized by use case and sorted by popularity.\n\nThe most impactful workflow: start with the ${name} for your primary calculation, then use the adjacent tools in the hub to validate secondary assumptions. This layered approach eliminates the single-point-of-failure risk of relying on one calculator for a major strategic decision.`,
-                },
-            ],
-            faqs: [
-                { q: `What is the best free ${cat.toLowerCase()} tool?`, a: `The ${name} is our top recommendation. It is completely free, privacy-first, and requires no account. It executes all calculations locally in your browser.` },
-                { q: `Are there paid alternatives that are significantly better?`, a: `For the specific use cases our tools cover, paid alternatives add complexity without meaningful accuracy improvements. The mathematical formulas are the same — they just come with a monthly subscription.` },
-                { q: `Can I use multiple tools from the same ecosystem together?`, a: `Yes, and we recommend it. Using tools from the ${name}'s category together creates a complete analytical framework where each tool validates a different assumption of your strategy.` },
-                { q: `Are these tools maintained and updated?`, a: `Yes. Our team patches formulas as market conditions and regulatory requirements evolve. Major formula updates are logged in each tool's page.` },
-            ],
-        };
+        case 'alternatives': {
+            const catTools = toolsRegistry
+                .filter(t => t.category === cat)
+                .sort((a, b) => b.popularityScore - a.popularityScore)
+                .slice(0, 12);
+            const toolCount = catTools.length;
+            const catSlug = cat.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '');
+            const extraResearchLinks = cat === 'Research'
+                ? `\n\nFor broader market-sizing and competitive workflows, explore our [Market Research Tools Guide](/guides/market-research-tools), [Top-Down vs Bottom-Up Market Sizing Comparison](/compare/market-sizing-top-down-vs-bottom-up), and dedicated [Research Tools Hub](/research-tools).`
+                : '';
+
+            return {
+                title: `Best ${cat} Tools Online in 2026 (${toolCount} Free Calculators & Matrix Apps)`,
+                h1: `The ${toolCount} Best ${cat} Tools Online in 2026 — Ranked & Compared`,
+                metaDescription: `Compare all ${toolCount} free ${cat.toLowerCase()} calculators and analysis tools on ToolStrategyHub. Ranked by utility, speed, formulas, and browser privacy — no signup required.`,
+                primaryKeyword: `best tools for ${cat.toLowerCase()}`,
+                longTailKeywords: [
+                    `${cat.toLowerCase()} tools comparison`,
+                    `best ${cat.toLowerCase()} calculators`,
+                    `${cat.toLowerCase()} analysis tools`,
+                    `top ${cat.toLowerCase()} tools for founders`,
+                    `${cat.toLowerCase()} tools alternatives`,
+                ],
+                searchIntent: 'transactional',
+                competitionLevel: 'MEDIUM',
+                toc: ['Evaluation Criteria', `#1: ${catTools[0]?.name || name}`, `All ${toolCount} ${cat} Tools Compared`, 'How to Choose the Right Tool', 'FAQs'],
+                intro: `The ${cat.toLowerCase()} category contains ${toolCount} specialized client-side tools designed to replace fragile spreadsheets and expensive subscriptions. Every tool below runs in your browser with deterministic formulas, instant results, and zero account requirements.`,
+                sections: [
+                    {
+                        heading: 'How We Evaluated These Tools',
+                        body: `Each of the ${toolCount} ${cat.toLowerCase()} tools was evaluated on:\n\n1. **Mathematical accuracy**: Transparent, domain-specific formulas rather than arbitrary scores.\n2. **Execution speed**: Instant interactive calculations in under 60 seconds.\n3. **Data privacy**: Client-side execution in your browser with no mandatory account creation.\n4. **Workflow integration**: Inputs and outputs designed to feed directly into your broader [${cat} Hub](/${hubSlug}) stack.`,
+                    },
+                    {
+                        heading: `#1 Recommended: ${catTools[0]?.name || name}`,
+                        body: `The [${catTools[0]?.name || name}](/tools/${catTools[0]?.slug || slug}) leads our ${cat.toLowerCase()} directory: ${catTools[0]?.description || desc} It runs locally in your browser with zero signup friction.\n\n**Best for**: Operators and founders who need structured ${cat.toLowerCase()} analysis without manual spreadsheet setup.\n\n**Key differentiator**: The ${catTools[0]?.name || name} enforces structured input entry, guarding against common estimation errors in ${cat.toLowerCase()} planning.\n\nExplore the full interactive lineup inside our [${cat} Category Directory](/categories/${catSlug}) and [${cat} Hub](/${hubSlug}).`,
+                    },
+                    {
+                        heading: `Complete Ranked Directory: ${toolCount} ${cat} Tools`,
+                        body: `${catTools.map((t, idx) => `${idx + 1}. **[${t.name}](/tools/${t.slug})**: ${t.description}`).join('\n\n')}${extraResearchLinks}`,
+                    },
+                    {
+                        heading: 'Full Category Tool Ecosystem',
+                        body: `Browse every interactive tool in this group on our [${cat} Category Page](/categories/${catSlug}) or launch the curated [${cat} Hub](/${hubSlug}).\n\nStart with [${catTools[0]?.name || name}](/tools/${catTools[0]?.slug || slug}) to benchmark your primary numbers, then cross-check secondary assumptions using the adjacent calculators above.`,
+                    },
+                ],
+                faqs: [
+                    { q: `What is the best free ${cat.toLowerCase()} tool?`, a: `Our highest-rated tool in this category is the ${catTools[0]?.name || name}, alongside ${Math.max(0, toolCount - 1)} specialized companion calculators. All ${toolCount} run free in your browser without registration.` },
+                    { q: `Are there paid alternatives that are more accurate?`, a: `Standard ${cat.toLowerCase()} formulas—unit economics, market sizing ratios, scoring matrices, and break-even models—remain identical whether computed in paid SaaS tools or deterministic browser calculators.` },
+                    { q: `Can I combine multiple ${cat.toLowerCase()} tools in one workflow?`, a: `Yes. Using complementary tools from our ${cat} directory lets you validate multiple independent assumptions rather than relying on a single metric.` },
+                    { q: `Do these ${cat.toLowerCase()} tools require signup or store uploaded data?`, a: `No account is required and calculations execute client-side in your browser.` },
+                ],
+            };
+        }
 
         // ── 10. ULTIMATE GUIDE ──────────────────────────────────────────
         case 'ultimate-guide': return {
@@ -608,4 +617,12 @@ export function getAllArticleSlugs(): string[] {
         }
     }
     return Array.from(new Set(slugs)); // deduplicate "alternatives" pages that share same slug
+}
+
+export function getAlternativesSlugs(): string[] {
+    const slugs: string[] = [];
+    for (const tool of toolsRegistry) {
+        slugs.push(ARTICLE_SUFFIX['alternatives'](tool));
+    }
+    return Array.from(new Set(slugs));
 }

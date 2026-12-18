@@ -101,6 +101,12 @@ const TACTICAL_GUIDES = [
     { slug: 'pricing-strategy', title: 'B2B SaaS & Freelancer Pricing Strategy Guide', category: 'Pillar' },
     { slug: 'creator-monetization', title: 'Creator Economy Monetization Strategies', category: 'Pillar' },
     { slug: 'business-decision-making', title: 'Frameworks for Business Decision Making', category: 'Pillar' },
+    { slug: 'best-tools-for-money-pricing', title: 'Best Money & Pricing Calculators (Ranked)', category: 'Roundup' },
+    { slug: 'best-tools-for-research', title: 'Best Research & Analysis Tools (Ranked)', category: 'Roundup' },
+    { slug: 'best-tools-for-idea-validation', title: 'Best Idea Validation Tools (Ranked)', category: 'Roundup' },
+    { slug: 'best-tools-for-strategy', title: 'Best Business Strategy Tools (Ranked)', category: 'Roundup' },
+    { slug: 'best-tools-for-operations', title: 'Best Operations Tools (Ranked)', category: 'Roundup' },
+    { slug: 'best-tools-for-creators', title: 'Best Creator Tools (Ranked)', category: 'Roundup' },
 ];
 
 export default function GuidesIndex() {

@@ -84,7 +84,7 @@ export function generateMetadata({ params }: { params: { slug: string } }) {
             description: article.metaDescription,
             path: `/guides/${params.slug}`,
             keywords: [article.primaryKeyword, ...article.longTailKeywords.slice(0, 3)],
-            noIndex: true,
+            noIndex: article.type !== 'alternatives',
         });
     }
 
